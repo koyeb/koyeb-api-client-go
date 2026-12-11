@@ -33,6 +33,10 @@ type RegionalDeploymentDefinition struct {
 	Mesh *RegionalDeploymentMesh `json:"mesh,omitempty"`
 	NetworkPolicy *NetworkPolicy `json:"network_policy,omitempty"`
 	KillTimeoutSecs *int64 `json:"kill_timeout_secs,omitempty"`
+	// Container runtime resolved at fan-out: the workload value, or the region default runtime when the workload leaves it empty. Empty only on regional deployments created before the field existed.
+	ContainerRuntime *string `json:"container_runtime,omitempty"`
+	// Read-only OCI image volumes, copied from the rendered deployment definition.
+	ImageVolumes []DeploymentImageVolume `json:"image_volumes,omitempty"`
 	Docker *DockerSource `json:"docker,omitempty"`
 	Git *GitSource `json:"git,omitempty"`
 	Archive *ArchiveSource `json:"archive,omitempty"`
@@ -607,6 +611,70 @@ func (o *RegionalDeploymentDefinition) SetKillTimeoutSecs(v int64) {
 	o.KillTimeoutSecs = &v
 }
 
+// GetContainerRuntime returns the ContainerRuntime field value if set, zero value otherwise.
+func (o *RegionalDeploymentDefinition) GetContainerRuntime() string {
+	if o == nil || isNil(o.ContainerRuntime) {
+		var ret string
+		return ret
+	}
+	return *o.ContainerRuntime
+}
+
+// GetContainerRuntimeOk returns a tuple with the ContainerRuntime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RegionalDeploymentDefinition) GetContainerRuntimeOk() (*string, bool) {
+	if o == nil || isNil(o.ContainerRuntime) {
+    return nil, false
+	}
+	return o.ContainerRuntime, true
+}
+
+// HasContainerRuntime returns a boolean if a field has been set.
+func (o *RegionalDeploymentDefinition) HasContainerRuntime() bool {
+	if o != nil && !isNil(o.ContainerRuntime) {
+		return true
+	}
+
+	return false
+}
+
+// SetContainerRuntime gets a reference to the given string and assigns it to the ContainerRuntime field.
+func (o *RegionalDeploymentDefinition) SetContainerRuntime(v string) {
+	o.ContainerRuntime = &v
+}
+
+// GetImageVolumes returns the ImageVolumes field value if set, zero value otherwise.
+func (o *RegionalDeploymentDefinition) GetImageVolumes() []DeploymentImageVolume {
+	if o == nil || isNil(o.ImageVolumes) {
+		var ret []DeploymentImageVolume
+		return ret
+	}
+	return o.ImageVolumes
+}
+
+// GetImageVolumesOk returns a tuple with the ImageVolumes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RegionalDeploymentDefinition) GetImageVolumesOk() ([]DeploymentImageVolume, bool) {
+	if o == nil || isNil(o.ImageVolumes) {
+    return nil, false
+	}
+	return o.ImageVolumes, true
+}
+
+// HasImageVolumes returns a boolean if a field has been set.
+func (o *RegionalDeploymentDefinition) HasImageVolumes() bool {
+	if o != nil && !isNil(o.ImageVolumes) {
+		return true
+	}
+
+	return false
+}
+
+// SetImageVolumes gets a reference to the given []DeploymentImageVolume and assigns it to the ImageVolumes field.
+func (o *RegionalDeploymentDefinition) SetImageVolumes(v []DeploymentImageVolume) {
+	o.ImageVolumes = v
+}
+
 // GetDocker returns the Docker field value if set, zero value otherwise.
 func (o *RegionalDeploymentDefinition) GetDocker() DockerSource {
 	if o == nil || isNil(o.Docker) {
@@ -755,6 +823,12 @@ func (o RegionalDeploymentDefinition) MarshalJSON() ([]byte, error) {
 	}
 	if !isNil(o.KillTimeoutSecs) {
 		toSerialize["kill_timeout_secs"] = o.KillTimeoutSecs
+	}
+	if !isNil(o.ContainerRuntime) {
+		toSerialize["container_runtime"] = o.ContainerRuntime
+	}
+	if !isNil(o.ImageVolumes) {
+		toSerialize["image_volumes"] = o.ImageVolumes
 	}
 	if !isNil(o.Docker) {
 		toSerialize["docker"] = o.Docker

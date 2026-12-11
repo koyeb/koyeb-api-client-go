@@ -40,6 +40,8 @@ type Quotas struct {
 	InstanceSnapshots *InstanceSnapshotQuotas `json:"instance_snapshots,omitempty"`
 	// When true, persistent volumes are disabled for the organization regardless of persistent_volumes_by_region. kaccount's ComputeQuotas omits persistent_volumes_by_region when this is set, so the flag must travel explicitly — otherwise consumers cannot distinguish \"disabled\" from \"no custom quotas\".
 	PersistentVolumesDisabled *bool `json:"persistent_volumes_disabled,omitempty"`
+	// Max instances of one service per region: caps scalings min and max and manual scaling. Zero means unset: consumers fall back to the plan default.
+	MaxInstancesPerService *int64 `json:"max_instances_per_service,omitempty"`
 }
 
 // NewQuotas instantiates a new Quotas object
@@ -795,6 +797,38 @@ func (o *Quotas) SetPersistentVolumesDisabled(v bool) {
 	o.PersistentVolumesDisabled = &v
 }
 
+// GetMaxInstancesPerService returns the MaxInstancesPerService field value if set, zero value otherwise.
+func (o *Quotas) GetMaxInstancesPerService() int64 {
+	if o == nil || isNil(o.MaxInstancesPerService) {
+		var ret int64
+		return ret
+	}
+	return *o.MaxInstancesPerService
+}
+
+// GetMaxInstancesPerServiceOk returns a tuple with the MaxInstancesPerService field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Quotas) GetMaxInstancesPerServiceOk() (*int64, bool) {
+	if o == nil || isNil(o.MaxInstancesPerService) {
+    return nil, false
+	}
+	return o.MaxInstancesPerService, true
+}
+
+// HasMaxInstancesPerService returns a boolean if a field has been set.
+func (o *Quotas) HasMaxInstancesPerService() bool {
+	if o != nil && !isNil(o.MaxInstancesPerService) {
+		return true
+	}
+
+	return false
+}
+
+// SetMaxInstancesPerService gets a reference to the given int64 and assigns it to the MaxInstancesPerService field.
+func (o *Quotas) SetMaxInstancesPerService(v int64) {
+	o.MaxInstancesPerService = &v
+}
+
 func (o Quotas) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if !isNil(o.Apps) {
@@ -865,6 +899,9 @@ func (o Quotas) MarshalJSON() ([]byte, error) {
 	}
 	if !isNil(o.PersistentVolumesDisabled) {
 		toSerialize["persistent_volumes_disabled"] = o.PersistentVolumesDisabled
+	}
+	if !isNil(o.MaxInstancesPerService) {
+		toSerialize["max_instances_per_service"] = o.MaxInstancesPerService
 	}
 	return json.Marshal(toSerialize)
 }

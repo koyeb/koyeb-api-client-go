@@ -6540,6 +6540,35 @@ paths:
           description: An unexpected error response.
       tags:
       - CatalogInstanceUsage
+  /v1/quotas/organizations/{organization_id}/{workspace_id}/quotas:
+    get:
+      operationId: GetOrganizationWorkspaceQuotas
+      parameters:
+      - in: path
+        name: organization_id
+        required: true
+        schema:
+          type: string
+      - in: path
+        name: workspace_id
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/kmeta.GetOrganizationWorkspaceQuotasReply'
+          description: A successful response.
+        default:
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/google.rpc.Status'
+          description: An unexpected error response.
+      tags:
+      - Quotas
   /v1/search:
     get:
       operationId: Search
@@ -7241,6 +7270,102 @@ paths:
       tags:
       - Apps
   /v1/archives:
+    get:
+      description: "List the archives of the organization, most recent first."
+      operationId: ListArchives
+      parameters:
+      - description: (Optional) The number of items to return
+        in: query
+        name: limit
+        schema:
+          type: string
+      - description: (Optional) The offset in the list of items to return
+        in: query
+        name: offset
+        schema:
+          type: string
+      - description: (Optional) Filter on archive ids
+        explode: true
+        in: query
+        name: ids
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
+      - description: |-
+          (Optional) Filter by archive status
+
+           - ARCHIVE_STATUS_INVALID: zero value, invalid
+           - ARCHIVE_STATUS_HEALTHY: the archive can be deployed and downloaded
+           - ARCHIVE_STATUS_DELETING: the archive is waiting for its file to be removed
+           - ARCHIVE_STATUS_DELETED: the archive and its file are deleted
+        explode: true
+        in: query
+        name: statuses
+        schema:
+          items:
+            enum:
+            - ARCHIVE_STATUS_INVALID
+            - ARCHIVE_STATUS_HEALTHY
+            - ARCHIVE_STATUS_DELETING
+            - ARCHIVE_STATUS_DELETED
+            type: string
+          type: array
+        style: form
+      responses:
+        "200":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ListArchivesReply'
+          description: A successful response.
+        "400":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ErrorWithFields'
+          description: Validation error
+        "401":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Returned when the token is not valid.
+        "403":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Returned when the user does not have permission to access the
+            resource.
+        "404":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Returned when the resource does not exist.
+        "500":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Returned in case of server error.
+        "503":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Service is unavailable.
+        default:
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/google.rpc.Status'
+          description: An unexpected error response.
+      summary: List Archives
+      tags:
+      - Archives
     post:
       description: Create a signed URL to upload an archive.
       operationId: CreateArchive
@@ -9077,6 +9202,136 @@ paths:
       summary: Get Instance
       tags:
       - Instances
+  /v1/model_catalog/models:
+    get:
+      operationId: ListModels
+      parameters:
+      - description: (Optional) The number of items to return
+        in: query
+        name: limit
+        schema:
+          type: string
+      - description: (Optional) The offset in the list of item to return
+        in: query
+        name: offset
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ListModelsReply'
+          description: A successful response.
+        "400":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ErrorWithFields'
+          description: Validation error
+        "401":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Returned when the token is not valid.
+        "403":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Returned when the user does not have permission to access the
+            resource.
+        "404":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Returned when the resource does not exist.
+        "500":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Returned in case of server error.
+        "503":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Service is unavailable.
+        default:
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/google.rpc.Status'
+          description: An unexpected error response.
+      summary: List the models of the catalog
+      tags:
+      - ModelCatalog
+  /v1/model_catalog/models/{id}:
+    get:
+      operationId: GetModel
+      parameters:
+      - description: The id of the model
+        in: path
+        name: id
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/GetModelReply'
+          description: A successful response.
+        "400":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ErrorWithFields'
+          description: Validation error
+        "401":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Returned when the token is not valid.
+        "403":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Returned when the user does not have permission to access the
+            resource.
+        "404":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Returned when the resource does not exist.
+        "500":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Returned in case of server error.
+        "503":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Service is unavailable.
+        default:
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/google.rpc.Status'
+          description: An unexpected error response.
+      summary: Get a model of the catalog
+      tags:
+      - ModelCatalog
   /v1/volume_events:
     get:
       operationId: ListPersistentVolumeEvents
@@ -11254,6 +11509,7 @@ paths:
             - WORKER
             - DATABASE
             - SANDBOX
+            - INFERENCE
             type: string
           type: array
         style: form
@@ -12176,6 +12432,226 @@ paths:
       tags:
       - Services
       x-codegen-request-body-name: body
+  /v1/views/services:
+    get:
+      description: |-
+        Unstable: this endpoint may change without notice.
+
+        Returns Services with their App and Deployment state. Filters, search,
+        sorting, grouping, counts and facets are all computed on the full
+        authorized result before pagination.
+      operationId: QueryServicesView
+      parameters:
+      - description: (Optional) Case-insensitive search on the Service name and the
+          App name
+        in: query
+        name: search
+        schema:
+          type: string
+      - description: (Optional) Filter on Service types
+        explode: true
+        in: query
+        name: filters.types
+        schema:
+          items:
+            enum:
+            - INVALID_TYPE
+            - WEB
+            - WORKER
+            - DATABASE
+            - SANDBOX
+            - INFERENCE
+            type: string
+          type: array
+        style: form
+      - description: (Optional) Filter on Service statuses
+        explode: true
+        in: query
+        name: filters.statuses
+        schema:
+          items:
+            enum:
+            - STARTING
+            - HEALTHY
+            - DEGRADED
+            - UNHEALTHY
+            - DELETING
+            - DELETED
+            - PAUSING
+            - PAUSED
+            - RESUMING
+            type: string
+          type: array
+        style: form
+      - description: (Optional) Filter on regions of the latest Deployment
+        explode: true
+        in: query
+        name: filters.regions
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
+      - description: (Optional) Filter on App ids
+        explode: true
+        in: query
+        name: filters.app_ids
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
+      - description: |-
+          (Optional) Filter on active Deployment states
+
+           - SLEEPING: The active Deployment is scaled to zero and wakes up on traffic
+        explode: true
+        in: query
+        name: filters.active_deployment_states
+        schema:
+          items:
+            enum:
+            - NONE
+            - STARTING
+            - HEALTHY
+            - DEGRADED
+            - UNHEALTHY
+            - STOPPING
+            - PAUSED
+            - SLEEPING
+            type: string
+          type: array
+        style: form
+      - description: (Optional) Filter on latest Deployment states
+        explode: true
+        in: query
+        name: filters.latest_deployment_states
+        schema:
+          items:
+            enum:
+            - NONE
+            - STARTING
+            - STOPPING
+            - FAILED
+            type: string
+          type: array
+        style: form
+      - description: (Optional) Filter on Services that need attention
+        in: query
+        name: filters.needs_attention
+        schema:
+          type: boolean
+      - in: query
+        name: sort.field
+        schema:
+          default: CREATED_AT
+          enum:
+          - CREATED_AT
+          - UPDATED_AT
+          - NAME
+          - APP_NAME
+          - ACTIVE_DEPLOYMENT_STATE
+          - LATEST_DEPLOYMENT_STATE
+          type: string
+      - in: query
+        name: sort.direction
+        schema:
+          default: ASC
+          enum:
+          - ASC
+          - DESC
+          type: string
+      - description: |-
+          (Optional) Group rows by App. Groups are ordered by App name and keep a
+          stable order across pages. Pagination always counts Services
+        in: query
+        name: group_by
+        schema:
+          default: NO_GROUP
+          enum:
+          - NO_GROUP
+          - APP
+          type: string
+      - description: (Optional) The number of items to return
+        in: query
+        name: limit
+        schema:
+          type: string
+      - description: (Optional) The offset in the list of item to return
+        in: query
+        name: offset
+        schema:
+          type: string
+      - description: (Optional) Facets to compute on the full result
+        explode: true
+        in: query
+        name: facets
+        schema:
+          items:
+            enum:
+            - TYPE
+            - STATUS
+            - REGION
+            - APP
+            - ACTIVE_DEPLOYMENT_STATE
+            - LATEST_DEPLOYMENT_STATE
+            - NEEDS_ATTENTION
+            type: string
+          type: array
+        style: form
+      responses:
+        "200":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/QueryServicesViewReply'
+          description: A successful response.
+        "400":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/ErrorWithFields'
+          description: Validation error
+        "401":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Returned when the token is not valid.
+        "403":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Returned when the user does not have permission to access the
+            resource.
+        "404":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Returned when the resource does not exist.
+        "500":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Returned in case of server error.
+        "503":
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/Error'
+          description: Service is unavailable.
+        default:
+          content:
+            '*/*':
+              schema:
+                $ref: '#/components/schemas/google.rpc.Status'
+          description: An unexpected error response.
+      summary: Query the Services view
+      tags:
+      - ServiceViews
   /v1/snapshots:
     get:
       operationId: ListSnapshots
@@ -12204,6 +12680,7 @@ paths:
            - SNAPSHOT_STATUS_MIGRATING: the snapshot is being migrated
            - SNAPSHOT_STATUS_DELETING: the snapshot is being deleted
            - SNAPSHOT_STATUS_DELETED: the snapshot is deleted
+           - SNAPSHOT_STATUS_ERROR: the snapshot could not be created
         explode: true
         in: query
         name: statuses
@@ -12216,6 +12693,7 @@ paths:
             - SNAPSHOT_STATUS_MIGRATING
             - SNAPSHOT_STATUS_DELETING
             - SNAPSHOT_STATUS_DELETED
+            - SNAPSHOT_STATUS_ERROR
             type: string
           type: array
         style: form
@@ -12625,125 +13103,6 @@ paths:
       summary: Get organization usage details
       tags:
       - Usages
-  /v1/test/anon:
-    get:
-      operationId: TestAnon
-      responses:
-        "200":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/ktest.TestAnonReply'
-          description: A successful response.
-        "400":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/ErrorWithFields'
-          description: Validation error
-        "401":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the token is not valid.
-        "403":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the user does not have permission to access the
-            resource.
-        "404":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the resource does not exist.
-        "500":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned in case of server error.
-        "503":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Service is unavailable.
-        default:
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/google.rpc.Status'
-          description: An unexpected error response.
-      summary: Test anonymous call
-      tags:
-      - Test
-  /v1/test/auth:
-    post:
-      operationId: TestAuth
-      requestBody:
-        content:
-          '*/*':
-            schema:
-              $ref: '#/components/schemas/ktest.TestAuthRequest'
-        required: true
-      responses:
-        "200":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/ktest.TestAuthReply'
-          description: A successful response.
-        "400":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/ErrorWithFields'
-          description: Validation error
-        "401":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the token is not valid.
-        "403":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the user does not have permission to access the
-            resource.
-        "404":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the resource does not exist.
-        "500":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned in case of server error.
-        "503":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Service is unavailable.
-        default:
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/google.rpc.Status'
-          description: An unexpected error response.
-      summary: Test authenticated call
-      tags:
-      - Test
-      x-codegen-request-body-name: body
   /v1/streams/instances/exec:
     get:
       description: "This endpoint opens a websocket. Once open, all frames going through\
@@ -16094,6 +16453,7 @@ components:
           - instance_types
           - instance_types
           archives: archives
+          max_instances_per_service: 1
           regions:
           - regions
           - regions
@@ -16201,6 +16561,7 @@ components:
         - instance_types
         - instance_types
         archives: archives
+        max_instances_per_service: 1
         regions:
         - regions
         - regions
@@ -16326,6 +16687,12 @@ components:
             explicitly — otherwise consumers cannot distinguish "disabled" from "no
             custom quotas".
           type: boolean
+        max_instances_per_service:
+          description: |-
+            Max instances of one service per region: caps scalings min and max and
+            manual scaling. Zero means unset: consumers fall back to the plan default.
+          format: int64
+          type: integer
       type: object
     ScaleToZeroQuotas:
       example:
@@ -17208,6 +17575,9 @@ components:
         service_types:
         - service_types
         - service_types
+        container_runtimes:
+        - container_runtimes
+        - container_runtimes
         id: id
         price_per_second: price_per_second
         vcpu_shares: 6.0274563
@@ -17281,6 +17651,14 @@ components:
         light_sleep_enabled:
           title: Is light sleep enabled for this instance type
           type: boolean
+        container_runtimes:
+          description: |-
+            The container runtimes allowed for this instance type, in preference
+            order. Only populated when the runtime-choice feature is enabled, and
+            only for instance types that narrow the region defaults.
+          items:
+            type: string
+          type: array
       type: object
     CatalogInstanceListItem:
       example:
@@ -17310,6 +17688,9 @@ components:
         service_types:
         - service_types
         - service_types
+        container_runtimes:
+        - container_runtimes
+        - container_runtimes
         id: id
         price_per_second: price_per_second
         vcpu_shares: 6.0274563
@@ -17383,6 +17764,14 @@ components:
         light_sleep_enabled:
           title: Is light sleep enabled for this instance type
           type: boolean
+        container_runtimes:
+          description: |-
+            The container runtimes allowed for this instance type, in preference
+            order. Only populated when the runtime-choice feature is enabled, and
+            only for instance types that narrow the region defaults.
+          items:
+            type: string
+          type: array
       type: object
     GetCatalogInstanceReply:
       example:
@@ -17413,6 +17802,9 @@ components:
           service_types:
           - service_types
           - service_types
+          container_runtimes:
+          - container_runtimes
+          - container_runtimes
           id: id
           price_per_second: price_per_second
           vcpu_shares: 6.0274563
@@ -17452,6 +17844,9 @@ components:
           service_types:
           - service_types
           - service_types
+          container_runtimes:
+          - container_runtimes
+          - container_runtimes
           id: id
           price_per_second: price_per_second
           vcpu_shares: 6.0274563
@@ -17483,6 +17878,9 @@ components:
           service_types:
           - service_types
           - service_types
+          container_runtimes:
+          - container_runtimes
+          - container_runtimes
           id: id
           price_per_second: price_per_second
           vcpu_shares: 6.0274563
@@ -17523,6 +17921,9 @@ components:
           coordinates:
           - coordinates
           - coordinates
+          container_runtimes:
+          - container_runtimes
+          - container_runtimes
           id: id
           status: status
       properties:
@@ -17544,6 +17945,9 @@ components:
           coordinates:
           - coordinates
           - coordinates
+          container_runtimes:
+          - container_runtimes
+          - container_runtimes
           id: id
           status: status
         - datacenters:
@@ -17558,6 +17962,9 @@ components:
           coordinates:
           - coordinates
           - coordinates
+          container_runtimes:
+          - container_runtimes
+          - container_runtimes
           id: id
           status: status
         offset: 6
@@ -17595,6 +18002,9 @@ components:
         coordinates:
         - coordinates
         - coordinates
+        container_runtimes:
+        - container_runtimes
+        - container_runtimes
         id: id
         status: status
       properties:
@@ -17628,6 +18038,14 @@ components:
         scope:
           description: "The scope of the region, continent, metropolitan area, etc."
           type: string
+        container_runtimes:
+          description: |-
+            The container runtimes available in this region, in catalog order (the
+            first one is the region default). Only populated when the runtime-choice
+            feature is enabled.
+          items:
+            type: string
+          type: array
       type: object
     RegionListItem:
       example:
@@ -17643,6 +18061,9 @@ components:
         coordinates:
         - coordinates
         - coordinates
+        container_runtimes:
+        - container_runtimes
+        - container_runtimes
         id: id
         status: status
       properties:
@@ -17676,6 +18097,14 @@ components:
         scope:
           description: "The scope of the region, continent, metropolitan area, etc."
           type: string
+        container_runtimes:
+          description: |-
+            The container runtimes available in this region, in catalog order (the
+            first one is the region default). Only populated when the runtime-choice
+            feature is enabled.
+          items:
+            type: string
+          type: array
       type: object
     AvailabilityLevel:
       default: UNKNOWN
@@ -17732,6 +18161,61 @@ components:
       properties:
         availability:
           $ref: '#/components/schemas/AvailabilityLevel'
+      type: object
+    kmeta.GetOrganizationWorkspaceQuotasReply:
+      example:
+        quotas:
+          instance_types:
+          - instance_types
+          - instance_types
+          archives: archives
+          max_instances_per_service: 1
+          regions:
+          - regions
+          - regions
+          max_projects: max_projects
+          scale_to_zero:
+            is_light_sleep_enabled: true
+            deep_sleep_idle_delay_max: 3
+            light_sleep_idle_delay_min: 2
+            light_sleep_idle_delay_max: 4
+            is_deep_sleep_enabled: true
+            deep_sleep_idle_delay_min: 9
+          max_organization_members: max_organization_members
+          custom_domains: custom_domains
+          domains: domains
+          proxy_ports: 7
+          services: services
+          instance_snapshots:
+            filesystem: 6
+            full: 7
+          lifecycle:
+            delete_after_sleep_max: 1
+            delete_after_sleep_min: 7
+            delete_after_create_max: 1
+            delete_after_create_min: 1
+          service_provisioning_concurrency: service_provisioning_concurrency
+          logs_retention: 2
+          max_instances_by_type:
+            key: max_instances_by_type
+          persistent_volumes_by_region:
+            key:
+              max_volume_size: 6
+              max_per_instance_size: 1
+              max_total_size: 0
+          memory_mb: memory_mb
+          domains_load_balancer:
+            max_koyeb: 5
+          persistent_volumes_disabled: true
+          metrics_retention: 5
+          archive_max_size_mb: archive_max_size_mb
+          access_reserved_subdomains:
+          - access_reserved_subdomains
+          - access_reserved_subdomains
+          apps: apps
+      properties:
+        quotas:
+          $ref: '#/components/schemas/Quotas'
       type: object
     ksearch.App:
       example:
@@ -18643,6 +19127,8 @@ components:
         download_url: download_url
         upload_url: upload_url
         created_at: 2000-01-23T04:56:07.000+00:00
+        upload_headers:
+          key: upload_headers
         id: id
         deleted_at: 2000-01-23T04:56:07.000+00:00
         status: null
@@ -18657,7 +19143,8 @@ components:
         upload_url:
           description: |-
             The URL where to upload the archive. This URL is signed and can only be
-            used to upload the archive until `valid_until`.
+            used to upload the archive until `valid_until`. The PUT request must
+            include every header in `upload_headers`.
           type: string
         size:
           description: The provisioned space for the archive.
@@ -18684,6 +19171,13 @@ components:
           type: string
         status:
           $ref: '#/components/schemas/ArchiveStatus'
+        upload_headers:
+          additionalProperties:
+            type: string
+          description: |-
+            HTTP headers that must be sent with the PUT request to `upload_url`.
+            Only populated when creating an archive.
+          type: object
       type: object
     ArchiveStatus:
       default: ARCHIVE_STATUS_INVALID
@@ -18716,6 +19210,8 @@ components:
           download_url: download_url
           upload_url: upload_url
           created_at: 2000-01-23T04:56:07.000+00:00
+          upload_headers:
+            key: upload_headers
           id: id
           deleted_at: 2000-01-23T04:56:07.000+00:00
           status: null
@@ -18734,12 +19230,65 @@ components:
           download_url: download_url
           upload_url: upload_url
           created_at: 2000-01-23T04:56:07.000+00:00
+          upload_headers:
+            key: upload_headers
           id: id
           deleted_at: 2000-01-23T04:56:07.000+00:00
           status: null
       properties:
         archive:
           $ref: '#/components/schemas/Archive'
+      type: object
+    ListArchivesReply:
+      example:
+        archives:
+        - size: size
+          download_url_deadline: 2000-01-23T04:56:07.000+00:00
+          organization_id: organization_id
+          download_url: download_url
+          upload_url: upload_url
+          created_at: 2000-01-23T04:56:07.000+00:00
+          upload_headers:
+            key: upload_headers
+          id: id
+          deleted_at: 2000-01-23T04:56:07.000+00:00
+          status: null
+        - size: size
+          download_url_deadline: 2000-01-23T04:56:07.000+00:00
+          organization_id: organization_id
+          download_url: download_url
+          upload_url: upload_url
+          created_at: 2000-01-23T04:56:07.000+00:00
+          upload_headers:
+            key: upload_headers
+          id: id
+          deleted_at: 2000-01-23T04:56:07.000+00:00
+          status: null
+        offset: 6
+        limit: 0
+        count: 1
+        has_next: true
+      properties:
+        archives:
+          items:
+            $ref: '#/components/schemas/Archive'
+          title: The collection of archives
+          type: array
+        limit:
+          format: int64
+          title: The limit in the request
+          type: integer
+        offset:
+          format: int64
+          title: The offset in the request
+          type: integer
+        count:
+          format: int64
+          title: The total number of archives matching the filters
+          type: integer
+        has_next:
+          title: If there are more items after in the collection
+          type: boolean
       type: object
     BasicAuthPolicy:
       example:
@@ -19053,6 +19602,11 @@ components:
             regions:
             - regions
             - regions
+            image_volumes:
+            - image: image
+              path: path
+            - image: image
+              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -19068,6 +19622,7 @@ components:
               - scopes
               - scopes
             skip_cache: true
+            container_runtime: container_runtime
             proxy_ports:
             - protocol: null
               port: 1
@@ -19311,6 +19866,10 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
+            model:
+              flavor: flavor
+              model: model
+              version: version
             strategy:
               type: null
             mesh: null
@@ -19334,6 +19893,11 @@ components:
             regions:
             - regions
             - regions
+            image_volumes:
+            - image: image
+              path: path
+            - image: image
+              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -19349,6 +19913,7 @@ components:
               - scopes
               - scopes
             skip_cache: true
+            container_runtime: container_runtime
             proxy_ports:
             - protocol: null
               port: 1
@@ -19592,6 +20157,10 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
+            model:
+              flavor: flavor
+              model: model
+              version: version
             strategy:
               type: null
             mesh: null
@@ -19625,6 +20194,11 @@ components:
           regions:
           - regions
           - regions
+          image_volumes:
+          - image: image
+            path: path
+          - image: image
+            path: path
           kill_timeout_secs: 6
           volumes:
           - path: path
@@ -19640,6 +20214,7 @@ components:
             - scopes
             - scopes
           skip_cache: true
+          container_runtime: container_runtime
           proxy_ports:
           - protocol: null
             port: 1
@@ -19883,6 +20458,10 @@ components:
               allow_list:
               - cidr: cidr
               - cidr: cidr
+          model:
+            flavor: flavor
+            model: model
+            version: version
           strategy:
             type: null
           mesh: null
@@ -19943,6 +20522,11 @@ components:
         regions:
         - regions
         - regions
+        image_volumes:
+        - image: image
+          path: path
+        - image: image
+          path: path
         kill_timeout_secs: 6
         volumes:
         - path: path
@@ -19958,6 +20542,7 @@ components:
           - scopes
           - scopes
         skip_cache: true
+        container_runtime: container_runtime
         proxy_ports:
         - protocol: null
           port: 1
@@ -20201,6 +20786,10 @@ components:
             allow_list:
             - cidr: cidr
             - cidr: cidr
+        model:
+          flavor: flavor
+          model: model
+          version: version
         strategy:
           type: null
         mesh: null
@@ -20262,6 +20851,17 @@ components:
         kill_timeout_secs:
           format: int64
           type: integer
+        container_runtime:
+          description: "Container runtime of the workload: \"runc\", \"kata\" or \"\
+            gvisor\". Empty means the region default runtime. \"runc\" is the cluster\
+            \ default runtime."
+          type: string
+        image_volumes:
+          description: Read-only OCI image volumes. Set only when the model catalog
+            renders an INFERENCE deployment; the public API refuses them.
+          items:
+            $ref: '#/components/schemas/DeploymentImageVolume'
+          type: array
         docker:
           $ref: '#/components/schemas/DockerSource'
         git:
@@ -20270,6 +20870,8 @@ components:
           $ref: '#/components/schemas/DatabaseSource'
         archive:
           $ref: '#/components/schemas/ArchiveSource'
+        model:
+          $ref: '#/components/schemas/ModelSource'
       type: object
     DeploymentDefinition.Type:
       default: INVALID
@@ -20279,6 +20881,7 @@ components:
       - WORKER
       - DATABASE
       - SANDBOX
+      - INFERENCE
       type: string
     DeploymentEnv:
       example:
@@ -20347,6 +20950,20 @@ components:
           $ref: '#/components/schemas/HTTPHealthCheck'
         grpc:
           $ref: '#/components/schemas/GRPCHealthCheck'
+      type: object
+    DeploymentImageVolume:
+      description: "An OCI image mounted read-only in the container, through a Kubernetes\
+        \ image volume."
+      example:
+        image: image
+        path: path
+      properties:
+        image:
+          title: the OCI reference of the image
+          type: string
+        path:
+          title: the path where the image is mounted to
+          type: string
       type: object
     DeploymentInstanceType:
       example:
@@ -20910,6 +21527,25 @@ components:
       - MESH_SCOPE_APP
       - MESH_SCOPE_CUSTOM
       type: string
+    ModelSource:
+      example:
+        flavor: flavor
+        model: model
+        version: version
+      properties:
+        model:
+          title: "The slug of the catalog model, e.g. qwen3-0.6b"
+          type: string
+        version:
+          title: |-
+            Set by the platform: the flavor version the service runs, the flavor's
+            default at create, then pinned. Leave it empty, or send back the pinned
+            value; an empty version on update moves to the current default
+          type: string
+        flavor:
+          title: "The name of the model flavor, e.g. q4-apple"
+          type: string
+      type: object
     NeonPostgresDatabase:
       example:
         databases:
@@ -21120,6 +21756,7 @@ components:
       - WORKER
       - DATABASE
       - SANDBOX
+      - INFERENCE
       type: string
     ServiceLifeCycle:
       example:
@@ -21207,6 +21844,7 @@ components:
           sandbox:
             public_url: public_url
             routing_key: routing_key
+            internal_url: internal_url
           proxy_ports:
           - protocol: null
             port: 6
@@ -21258,6 +21896,11 @@ components:
           regions:
           - regions
           - regions
+          image_volumes:
+          - image: image
+            path: path
+          - image: image
+            path: path
           kill_timeout_secs: 6
           volumes:
           - path: path
@@ -21273,6 +21916,7 @@ components:
             - scopes
             - scopes
           skip_cache: true
+          container_runtime: container_runtime
           proxy_ports:
           - protocol: null
             port: 1
@@ -21516,6 +22160,10 @@ components:
               allow_list:
               - cidr: cidr
               - cidr: cidr
+          model:
+            flavor: flavor
+            model: model
+            version: version
           strategy:
             type: null
           mesh: null
@@ -21842,6 +22490,7 @@ components:
           sandbox:
             public_url: public_url
             routing_key: routing_key
+            internal_url: internal_url
           proxy_ports:
           - protocol: null
             port: 6
@@ -22026,6 +22675,11 @@ components:
           regions:
           - regions
           - regions
+          image_volumes:
+          - image: image
+            path: path
+          - image: image
+            path: path
           kill_timeout_secs: 6
           volumes:
           - path: path
@@ -22041,6 +22695,7 @@ components:
             - scopes
             - scopes
           skip_cache: true
+          container_runtime: container_runtime
           proxy_ports:
           - protocol: null
             port: 1
@@ -22284,6 +22939,10 @@ components:
               allow_list:
               - cidr: cidr
               - cidr: cidr
+          model:
+            flavor: flavor
+            model: model
+            version: version
           strategy:
             type: null
           mesh: null
@@ -22390,6 +23049,7 @@ components:
         sandbox:
           public_url: public_url
           routing_key: routing_key
+          internal_url: internal_url
         proxy_ports:
         - protocol: null
           port: 6
@@ -22888,6 +23548,7 @@ components:
             sandbox:
               public_url: public_url
               routing_key: routing_key
+              internal_url: internal_url
             proxy_ports:
             - protocol: null
               port: 6
@@ -22939,6 +23600,11 @@ components:
             regions:
             - regions
             - regions
+            image_volumes:
+            - image: image
+              path: path
+            - image: image
+              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -22954,6 +23620,7 @@ components:
               - scopes
               - scopes
             skip_cache: true
+            container_runtime: container_runtime
             proxy_ports:
             - protocol: null
               port: 1
@@ -23197,6 +23864,10 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
+            model:
+              flavor: flavor
+              model: model
+              version: version
             strategy:
               type: null
             mesh: null
@@ -23703,6 +24374,7 @@ components:
             sandbox:
               public_url: public_url
               routing_key: routing_key
+              internal_url: internal_url
             proxy_ports:
             - protocol: null
               port: 6
@@ -23887,6 +24559,11 @@ components:
             regions:
             - regions
             - regions
+            image_volumes:
+            - image: image
+              path: path
+            - image: image
+              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -23902,6 +24579,7 @@ components:
               - scopes
               - scopes
             skip_cache: true
+            container_runtime: container_runtime
             proxy_ports:
             - protocol: null
               port: 1
@@ -24145,6 +24823,10 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
+            model:
+              flavor: flavor
+              model: model
+              version: version
             strategy:
               type: null
             mesh: null
@@ -24188,6 +24870,7 @@ components:
             sandbox:
               public_url: public_url
               routing_key: routing_key
+              internal_url: internal_url
             proxy_ports:
             - protocol: null
               port: 6
@@ -24372,6 +25055,11 @@ components:
             regions:
             - regions
             - regions
+            image_volumes:
+            - image: image
+              path: path
+            - image: image
+              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -24387,6 +25075,7 @@ components:
               - scopes
               - scopes
             skip_cache: true
+            container_runtime: container_runtime
             proxy_ports:
             - protocol: null
               port: 1
@@ -24630,6 +25319,10 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
+            model:
+              flavor: flavor
+              model: model
+              version: version
             strategy:
               type: null
             mesh: null
@@ -24699,10 +25392,15 @@ components:
       example:
         public_url: public_url
         routing_key: routing_key
+        internal_url: internal_url
       properties:
         public_url:
           type: string
         routing_key:
+          type: string
+        internal_url:
+          title: "In-cluster url of the sandbox gateway, for clients running in the\
+            \ same k8s cluster"
           type: string
       type: object
     TriggerDeploymentMetadata:
@@ -25514,6 +26212,156 @@ components:
           title: The order in the request
           type: string
       type: object
+    GetModelReply:
+      example:
+        model:
+          flavors:
+          - profile: profile
+            name: name
+            id: id
+            instance_type: instance_type
+            quantization: quantization
+          - profile: profile
+            name: name
+            id: id
+            instance_type: instance_type
+            quantization: quantization
+          capabilities:
+          - capabilities
+          - capabilities
+          id: id
+          display_name: display_name
+          slug: slug
+      properties:
+        model:
+          $ref: '#/components/schemas/ModelCatalogModel'
+      type: object
+    ListModelsReply:
+      example:
+        models:
+        - flavors:
+          - profile: profile
+            name: name
+            id: id
+            instance_type: instance_type
+            quantization: quantization
+          - profile: profile
+            name: name
+            id: id
+            instance_type: instance_type
+            quantization: quantization
+          capabilities:
+          - capabilities
+          - capabilities
+          id: id
+          display_name: display_name
+          slug: slug
+        - flavors:
+          - profile: profile
+            name: name
+            id: id
+            instance_type: instance_type
+            quantization: quantization
+          - profile: profile
+            name: name
+            id: id
+            instance_type: instance_type
+            quantization: quantization
+          capabilities:
+          - capabilities
+          - capabilities
+          id: id
+          display_name: display_name
+          slug: slug
+        offset: 6
+        limit: 0
+        has_next: true
+      properties:
+        models:
+          items:
+            $ref: '#/components/schemas/ModelCatalogModel'
+          title: The models that have at least one available flavor
+          type: array
+        limit:
+          format: int64
+          title: The limit in the request
+          type: integer
+        offset:
+          format: int64
+          title: The offset in the request
+          type: integer
+        has_next:
+          title: If there is more items after in the collection
+          type: boolean
+      type: object
+    ModelCatalogFlavor:
+      description: |-
+        A flavor is a way to run a model: an instance type, a quantization and an
+        optional profile.
+      example:
+        profile: profile
+        name: name
+        id: id
+        instance_type: instance_type
+        quantization: quantization
+      properties:
+        id:
+          title: The identifier of the flavor
+          type: string
+        name:
+          title: "The name of the flavor, unique within its model"
+          type: string
+        instance_type:
+          title: The instance type the flavor runs on
+          type: string
+        quantization:
+          title: "The quantization of the weights, e.g. fp8"
+          type: string
+        profile:
+          title: "The optional profile of the flavor, e.g. low_latency"
+          type: string
+      type: object
+    ModelCatalogModel:
+      description: "A model of the catalog, with the flavors it can be deployed with."
+      example:
+        flavors:
+        - profile: profile
+          name: name
+          id: id
+          instance_type: instance_type
+          quantization: quantization
+        - profile: profile
+          name: name
+          id: id
+          instance_type: instance_type
+          quantization: quantization
+        capabilities:
+        - capabilities
+        - capabilities
+        id: id
+        display_name: display_name
+        slug: slug
+      properties:
+        id:
+          title: The identifier of the model
+          type: string
+        slug:
+          title: "The unique slug of the model, e.g. mistral-small-3.2"
+          type: string
+        display_name:
+          title: The human readable name of the model
+          type: string
+        capabilities:
+          items:
+            type: string
+          title: "The capabilities of the model, e.g. chat, vision, tools"
+          type: array
+        flavors:
+          items:
+            $ref: '#/components/schemas/ModelCatalogFlavor'
+          title: The flavors the model is available in
+          type: array
+      type: object
     CreatePersistentVolumeReply:
       example:
         volume:
@@ -26234,6 +27082,11 @@ components:
                   deep_sleep_value: 1
                   light_sleep_value: 1
                   value: 7
+            image_volumes:
+            - image: image
+              path: path
+            - image: image
+              path: path
             kill_timeout_secs: 2
             volumes:
             - path: path
@@ -26243,6 +27096,7 @@ components:
               replica_index: 5
               id: id
             skip_cache: true
+            container_runtime: container_runtime
             archive:
               id: id
               buildpack:
@@ -26628,6 +27482,11 @@ components:
                   deep_sleep_value: 1
                   light_sleep_value: 1
                   value: 7
+            image_volumes:
+            - image: image
+              path: path
+            - image: image
+              path: path
             kill_timeout_secs: 2
             volumes:
             - path: path
@@ -26637,6 +27496,7 @@ components:
               replica_index: 5
               id: id
             skip_cache: true
+            container_runtime: container_runtime
             archive:
               id: id
               buildpack:
@@ -26831,6 +27691,11 @@ components:
                   deep_sleep_value: 1
                   light_sleep_value: 1
                   value: 7
+            image_volumes:
+            - image: image
+              path: path
+            - image: image
+              path: path
             kill_timeout_secs: 2
             volumes:
             - path: path
@@ -26840,6 +27705,7 @@ components:
               replica_index: 5
               id: id
             skip_cache: true
+            container_runtime: container_runtime
             archive:
               id: id
               buildpack:
@@ -27081,6 +27947,11 @@ components:
                 deep_sleep_value: 1
                 light_sleep_value: 1
                 value: 7
+          image_volumes:
+          - image: image
+            path: path
+          - image: image
+            path: path
           kill_timeout_secs: 2
           volumes:
           - path: path
@@ -27090,6 +27961,7 @@ components:
             replica_index: 5
             id: id
           skip_cache: true
+          container_runtime: container_runtime
           archive:
             id: id
             buildpack:
@@ -27513,6 +28385,11 @@ components:
               deep_sleep_value: 1
               light_sleep_value: 1
               value: 7
+        image_volumes:
+        - image: image
+          path: path
+        - image: image
+          path: path
         kill_timeout_secs: 2
         volumes:
         - path: path
@@ -27522,6 +28399,7 @@ components:
           replica_index: 5
           id: id
         skip_cache: true
+        container_runtime: container_runtime
         archive:
           id: id
           buildpack:
@@ -27720,6 +28598,17 @@ components:
         kill_timeout_secs:
           format: int64
           type: integer
+        container_runtime:
+          description: "Container runtime resolved at fan-out: the workload value,\
+            \ or the region default runtime when the workload leaves it empty. Empty\
+            \ only on regional deployments created before the field existed."
+          type: string
+        image_volumes:
+          description: "Read-only OCI image volumes, copied from the rendered deployment\
+            \ definition."
+          items:
+            $ref: '#/components/schemas/DeploymentImageVolume'
+          type: array
         docker:
           $ref: '#/components/schemas/DockerSource'
         git:
@@ -27735,6 +28624,7 @@ components:
       - WORKER
       - _
       - SANDBOX
+      - INFERENCE
       title: "- _: We match with DeploymentDefinition.Type, so we skip 3 which is\
         \ DATABASE"
       type: string
@@ -27808,6 +28698,11 @@ components:
                 deep_sleep_value: 1
                 light_sleep_value: 1
                 value: 7
+          image_volumes:
+          - image: image
+            path: path
+          - image: image
+            path: path
           kill_timeout_secs: 2
           volumes:
           - path: path
@@ -27817,6 +28712,7 @@ components:
             replica_index: 5
             id: id
           skip_cache: true
+          container_runtime: container_runtime
           archive:
             id: id
             buildpack:
@@ -28555,6 +29451,11 @@ components:
           regions:
           - regions
           - regions
+          image_volumes:
+          - image: image
+            path: path
+          - image: image
+            path: path
           kill_timeout_secs: 6
           volumes:
           - path: path
@@ -28570,6 +29471,7 @@ components:
             - scopes
             - scopes
           skip_cache: true
+          container_runtime: container_runtime
           proxy_ports:
           - protocol: null
             port: 1
@@ -28813,6 +29715,10 @@ components:
               allow_list:
               - cidr: cidr
               - cidr: cidr
+          model:
+            flavor: flavor
+            model: model
+            version: version
           strategy:
             type: null
           mesh: null
@@ -28852,6 +29758,11 @@ components:
             regions:
             - regions
             - regions
+            image_volumes:
+            - image: image
+              path: path
+            - image: image
+              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -28867,6 +29778,7 @@ components:
               - scopes
               - scopes
             skip_cache: true
+            container_runtime: container_runtime
             proxy_ports:
             - protocol: null
               port: 1
@@ -29110,6 +30022,10 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
+            model:
+              flavor: flavor
+              model: model
+              version: version
             strategy:
               type: null
             mesh: null
@@ -29148,6 +30064,11 @@ components:
             regions:
             - regions
             - regions
+            image_volumes:
+            - image: image
+              path: path
+            - image: image
+              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -29163,6 +30084,7 @@ components:
               - scopes
               - scopes
             skip_cache: true
+            container_runtime: container_runtime
             proxy_ports:
             - protocol: null
               port: 1
@@ -29406,6 +30328,10 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
+            model:
+              flavor: flavor
+              model: model
+              version: version
             strategy:
               type: null
             mesh: null
@@ -29442,6 +30368,11 @@ components:
             regions:
             - regions
             - regions
+            image_volumes:
+            - image: image
+              path: path
+            - image: image
+              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -29457,6 +30388,7 @@ components:
               - scopes
               - scopes
             skip_cache: true
+            container_runtime: container_runtime
             proxy_ports:
             - protocol: null
               port: 1
@@ -29700,6 +30632,10 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
+            model:
+              flavor: flavor
+              model: model
+              version: version
             strategy:
               type: null
             mesh: null
@@ -29729,6 +30665,11 @@ components:
             regions:
             - regions
             - regions
+            image_volumes:
+            - image: image
+              path: path
+            - image: image
+              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -29744,6 +30685,7 @@ components:
               - scopes
               - scopes
             skip_cache: true
+            container_runtime: container_runtime
             proxy_ports:
             - protocol: null
               port: 1
@@ -29987,6 +30929,10 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
+            model:
+              flavor: flavor
+              model: model
+              version: version
             strategy:
               type: null
             mesh: null
@@ -30039,6 +30985,11 @@ components:
           regions:
           - regions
           - regions
+          image_volumes:
+          - image: image
+            path: path
+          - image: image
+            path: path
           kill_timeout_secs: 6
           volumes:
           - path: path
@@ -30054,6 +31005,7 @@ components:
             - scopes
             - scopes
           skip_cache: true
+          container_runtime: container_runtime
           proxy_ports:
           - protocol: null
             port: 1
@@ -30297,6 +31249,10 @@ components:
               allow_list:
               - cidr: cidr
               - cidr: cidr
+          model:
+            flavor: flavor
+            model: model
+            version: version
           strategy:
             type: null
           mesh: null
@@ -30360,6 +31316,11 @@ components:
           regions:
           - regions
           - regions
+          image_volumes:
+          - image: image
+            path: path
+          - image: image
+            path: path
           kill_timeout_secs: 6
           volumes:
           - path: path
@@ -30375,6 +31336,7 @@ components:
             - scopes
             - scopes
           skip_cache: true
+          container_runtime: container_runtime
           proxy_ports:
           - protocol: null
             port: 1
@@ -30618,6 +31580,10 @@ components:
               allow_list:
               - cidr: cidr
               - cidr: cidr
+          model:
+            flavor: flavor
+            model: model
+            version: version
           strategy:
             type: null
           mesh: null
@@ -30655,6 +31621,11 @@ components:
             regions:
             - regions
             - regions
+            image_volumes:
+            - image: image
+              path: path
+            - image: image
+              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -30670,6 +31641,7 @@ components:
               - scopes
               - scopes
             skip_cache: true
+            container_runtime: container_runtime
             proxy_ports:
             - protocol: null
               port: 1
@@ -30913,6 +31885,10 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
+            model:
+              flavor: flavor
+              model: model
+              version: version
             strategy:
               type: null
             mesh: null
@@ -30965,6 +31941,11 @@ components:
           regions:
           - regions
           - regions
+          image_volumes:
+          - image: image
+            path: path
+          - image: image
+            path: path
           kill_timeout_secs: 6
           volumes:
           - path: path
@@ -30980,6 +31961,7 @@ components:
             - scopes
             - scopes
           skip_cache: true
+          container_runtime: container_runtime
           proxy_ports:
           - protocol: null
             port: 1
@@ -31223,6 +32205,10 @@ components:
               allow_list:
               - cidr: cidr
               - cidr: cidr
+          model:
+            flavor: flavor
+            model: model
+            version: version
           strategy:
             type: null
           mesh: null
@@ -31544,6 +32530,7 @@ components:
             sandbox:
               public_url: public_url
               routing_key: routing_key
+              internal_url: internal_url
             proxy_ports:
             - protocol: null
               port: 6
@@ -31595,6 +32582,11 @@ components:
             regions:
             - regions
             - regions
+            image_volumes:
+            - image: image
+              path: path
+            - image: image
+              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -31610,6 +32602,7 @@ components:
               - scopes
               - scopes
             skip_cache: true
+            container_runtime: container_runtime
             proxy_ports:
             - protocol: null
               port: 1
@@ -31853,6 +32846,10 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
+            model:
+              flavor: flavor
+              model: model
+              version: version
             strategy:
               type: null
             mesh: null
@@ -32166,6 +33163,7 @@ components:
           sandbox:
             public_url: public_url
             routing_key: routing_key
+            internal_url: internal_url
           proxy_ports:
           - protocol: null
             port: 6
@@ -32212,6 +33210,11 @@ components:
           regions:
           - regions
           - regions
+          image_volumes:
+          - image: image
+            path: path
+          - image: image
+            path: path
           kill_timeout_secs: 6
           volumes:
           - path: path
@@ -32227,6 +33230,7 @@ components:
             - scopes
             - scopes
           skip_cache: true
+          container_runtime: container_runtime
           proxy_ports:
           - protocol: null
             port: 1
@@ -32470,6 +33474,10 @@ components:
               allow_list:
               - cidr: cidr
               - cidr: cidr
+          model:
+            flavor: flavor
+            model: model
+            version: version
           strategy:
             type: null
           mesh: null
@@ -32551,6 +33559,463 @@ components:
     UpdateServiceScalingReply:
       title: Empty reply - success is indicated by no error
       type: object
+    QueryServicesViewFilters:
+      properties:
+        types:
+          items:
+            $ref: '#/components/schemas/Service.Type'
+          title: (Optional) Filter on Service types
+          type: array
+        statuses:
+          items:
+            $ref: '#/components/schemas/Service.Status'
+          title: (Optional) Filter on Service statuses
+          type: array
+        regions:
+          items:
+            type: string
+          title: (Optional) Filter on regions of the latest Deployment
+          type: array
+        app_ids:
+          items:
+            type: string
+          title: (Optional) Filter on App ids
+          type: array
+        active_deployment_states:
+          items:
+            $ref: '#/components/schemas/ServiceViewActiveDeployment.State'
+          title: (Optional) Filter on active Deployment states
+          type: array
+        latest_deployment_states:
+          items:
+            $ref: '#/components/schemas/ServiceViewLatestDeployment.State'
+          title: (Optional) Filter on latest Deployment states
+          type: array
+        needs_attention:
+          title: (Optional) Filter on Services that need attention
+          type: boolean
+      type: object
+    QueryServicesViewReply:
+      example:
+        offset: 5
+        limit: 1
+        count: 5
+        groups:
+        - by: null
+          count: 0
+          label: label
+          key: key
+        - by: null
+          count: 0
+          label: label
+          key: key
+        has_next: true
+        services:
+        - app:
+            name: name
+            id: id
+          active_deployment:
+            updated_at: 2000-01-23T04:56:07.000+00:00
+            missing: true
+            created_at: 2000-01-23T04:56:07.000+00:00
+            state: null
+            id: id
+            status: null
+          regions:
+          - regions
+          - regions
+          created_at: 2000-01-23T04:56:07.000+00:00
+          source:
+            reference: reference
+            type: null
+          type: null
+          latest_deployment:
+            updated_at: 2000-01-23T04:56:07.000+00:00
+            missing: true
+            created_at: 2000-01-23T04:56:07.000+00:00
+            state: null
+            id: id
+            status: null
+          updated_at: 2000-01-23T04:56:07.000+00:00
+          name: name
+          messages:
+          - messages
+          - messages
+          id: id
+          app_id: app_id
+          instance_type: instance_type
+          needs_attention: true
+          status: null
+        - app:
+            name: name
+            id: id
+          active_deployment:
+            updated_at: 2000-01-23T04:56:07.000+00:00
+            missing: true
+            created_at: 2000-01-23T04:56:07.000+00:00
+            state: null
+            id: id
+            status: null
+          regions:
+          - regions
+          - regions
+          created_at: 2000-01-23T04:56:07.000+00:00
+          source:
+            reference: reference
+            type: null
+          type: null
+          latest_deployment:
+            updated_at: 2000-01-23T04:56:07.000+00:00
+            missing: true
+            created_at: 2000-01-23T04:56:07.000+00:00
+            state: null
+            id: id
+            status: null
+          updated_at: 2000-01-23T04:56:07.000+00:00
+          name: name
+          messages:
+          - messages
+          - messages
+          id: id
+          app_id: app_id
+          instance_type: instance_type
+          needs_attention: true
+          status: null
+        facets:
+        - kind: null
+          values:
+          - count: 6
+            label: label
+            value: value
+          - count: 6
+            label: label
+            value: value
+        - kind: null
+          values:
+          - count: 6
+            label: label
+            value: value
+          - count: 6
+            label: label
+            value: value
+      properties:
+        services:
+          items:
+            $ref: '#/components/schemas/ServiceViewRow'
+          type: array
+        groups:
+          items:
+            $ref: '#/components/schemas/ServiceViewGroup'
+          title: "Groups present in this page, with counts computed on the full result"
+          type: array
+        facets:
+          items:
+            $ref: '#/components/schemas/ServiceViewFacet'
+          title: "Facets computed on the full result, ignoring the filter on the facet\
+            \ itself"
+          type: array
+        limit:
+          format: int64
+          title: The limit in the request
+          type: integer
+        offset:
+          format: int64
+          title: The offset in the request
+          type: integer
+        count:
+          format: int64
+          title: The total number of Services matching the query
+          type: integer
+        has_next:
+          title: If there is more items after in the collection
+          type: boolean
+      type: object
+    QueryServicesViewSort:
+      properties:
+        field:
+          $ref: '#/components/schemas/QueryServicesViewSort.Field'
+        direction:
+          $ref: '#/components/schemas/QueryServicesViewSort.Direction'
+      type: object
+    QueryServicesViewSort.Direction:
+      default: ASC
+      enum:
+      - ASC
+      - DESC
+      type: string
+    QueryServicesViewSort.Field:
+      default: CREATED_AT
+      enum:
+      - CREATED_AT
+      - UPDATED_AT
+      - NAME
+      - APP_NAME
+      - ACTIVE_DEPLOYMENT_STATE
+      - LATEST_DEPLOYMENT_STATE
+      title: |-
+        ACTIVE_DEPLOYMENT_STATE and LATEST_DEPLOYMENT_STATE sort by severity, the
+        most urgent first in ascending order. NONE states are always last
+      type: string
+    ServiceViewActiveDeployment:
+      example:
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        missing: true
+        created_at: 2000-01-23T04:56:07.000+00:00
+        state: null
+        id: id
+        status: null
+      properties:
+        state:
+          $ref: '#/components/schemas/ServiceViewActiveDeployment.State'
+        id:
+          title: Unset when the Service has no active Deployment
+          type: string
+        missing:
+          title: True when the Service references an active Deployment that cannot
+            be found
+          type: boolean
+        status:
+          $ref: '#/components/schemas/Deployment.Status'
+        created_at:
+          format: date-time
+          type: string
+        updated_at:
+          format: date-time
+          type: string
+      type: object
+    ServiceViewActiveDeployment.State:
+      default: NONE
+      description: "- SLEEPING: The active Deployment is scaled to zero and wakes\
+        \ up on traffic"
+      enum:
+      - NONE
+      - STARTING
+      - HEALTHY
+      - DEGRADED
+      - UNHEALTHY
+      - STOPPING
+      - PAUSED
+      - SLEEPING
+      title: "The Deployment currently serving the Service, from the product point\
+        \ of view"
+      type: string
+    ServiceViewApp:
+      example:
+        name: name
+        id: id
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+      type: object
+    ServiceViewFacet:
+      example:
+        kind: null
+        values:
+        - count: 6
+          label: label
+          value: value
+        - count: 6
+          label: label
+          value: value
+      properties:
+        kind:
+          $ref: '#/components/schemas/ServiceViewFacet.Kind'
+        values:
+          items:
+            $ref: '#/components/schemas/ServiceViewFacet.Value'
+          type: array
+      type: object
+    ServiceViewFacet.Kind:
+      default: TYPE
+      enum:
+      - TYPE
+      - STATUS
+      - REGION
+      - APP
+      - ACTIVE_DEPLOYMENT_STATE
+      - LATEST_DEPLOYMENT_STATE
+      - NEEDS_ATTENTION
+      type: string
+    ServiceViewFacet.Value:
+      example:
+        count: 6
+        label: label
+        value: value
+      properties:
+        value:
+          title: The value to use in the matching filter
+          type: string
+        label:
+          title: "A display label when the value is an identifier, e.g. the App name"
+          type: string
+        count:
+          format: int64
+          type: integer
+      type: object
+    ServiceViewGroup:
+      example:
+        by: null
+        count: 0
+        label: label
+        key: key
+      properties:
+        by:
+          $ref: '#/components/schemas/ServiceViewGroup.By'
+        key:
+          title: "The group key, e.g. the App id"
+          type: string
+        label:
+          title: "The group label, e.g. the App name"
+          type: string
+        count:
+          format: int64
+          title: The number of Services of this group matching the query
+          type: integer
+      type: object
+    ServiceViewGroup.By:
+      default: NO_GROUP
+      enum:
+      - NO_GROUP
+      - APP
+      type: string
+    ServiceViewLatestDeployment:
+      example:
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        missing: true
+        created_at: 2000-01-23T04:56:07.000+00:00
+        state: null
+        id: id
+        status: null
+      properties:
+        state:
+          $ref: '#/components/schemas/ServiceViewLatestDeployment.State'
+        id:
+          title: Unset when the Service has no latest Deployment
+          type: string
+        missing:
+          title: True when the Service references a latest Deployment that cannot
+            be found
+          type: boolean
+        status:
+          $ref: '#/components/schemas/Deployment.Status'
+        created_at:
+          format: date-time
+          type: string
+        updated_at:
+          format: date-time
+          type: string
+      type: object
+    ServiceViewLatestDeployment.State:
+      default: NONE
+      enum:
+      - NONE
+      - STARTING
+      - STOPPING
+      - FAILED
+      title: The state of the latest Deployment when it differs from the active one
+      type: string
+    ServiceViewRow:
+      example:
+        app:
+          name: name
+          id: id
+        active_deployment:
+          updated_at: 2000-01-23T04:56:07.000+00:00
+          missing: true
+          created_at: 2000-01-23T04:56:07.000+00:00
+          state: null
+          id: id
+          status: null
+        regions:
+        - regions
+        - regions
+        created_at: 2000-01-23T04:56:07.000+00:00
+        source:
+          reference: reference
+          type: null
+        type: null
+        latest_deployment:
+          updated_at: 2000-01-23T04:56:07.000+00:00
+          missing: true
+          created_at: 2000-01-23T04:56:07.000+00:00
+          state: null
+          id: id
+          status: null
+        updated_at: 2000-01-23T04:56:07.000+00:00
+        name: name
+        messages:
+        - messages
+        - messages
+        id: id
+        app_id: app_id
+        instance_type: instance_type
+        needs_attention: true
+        status: null
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        type:
+          $ref: '#/components/schemas/Service.Type'
+        status:
+          $ref: '#/components/schemas/Service.Status'
+        messages:
+          items:
+            type: string
+          type: array
+        created_at:
+          format: date-time
+          type: string
+        updated_at:
+          format: date-time
+          type: string
+        app_id:
+          type: string
+        app:
+          $ref: '#/components/schemas/ServiceViewApp'
+        active_deployment:
+          $ref: '#/components/schemas/ServiceViewActiveDeployment'
+        latest_deployment:
+          $ref: '#/components/schemas/ServiceViewLatestDeployment'
+        needs_attention:
+          title: "True when the active Deployment state is UNHEALTHY or DEGRADED,\
+            \ or the latest Deployment state is FAILED"
+          type: boolean
+        regions:
+          items:
+            type: string
+          title: Regions of the latest Deployment
+          type: array
+        instance_type:
+          title: Instance type of the latest Deployment
+          type: string
+        source:
+          $ref: '#/components/schemas/ServiceViewSource'
+      type: object
+    ServiceViewSource:
+      example:
+        reference: reference
+        type: null
+      properties:
+        type:
+          $ref: '#/components/schemas/ServiceViewSource.Type'
+        reference:
+          title: "The docker image, the git repository or the model id"
+          type: string
+      type: object
+    ServiceViewSource.Type:
+      default: UNKNOWN
+      enum:
+      - UNKNOWN
+      - DOCKER
+      - GIT
+      - ARCHIVE
+      - DATABASE
+      - MODEL
+      type: string
     CreateSnapshotReply:
       example:
         snapshot:
@@ -32724,6 +34189,7 @@ components:
       - SNAPSHOT_STATUS_MIGRATING
       - SNAPSHOT_STATUS_DELETING
       - SNAPSHOT_STATUS_DELETED
+      - SNAPSHOT_STATUS_ERROR
       title: |-
         - SNAPSHOT_STATUS_INVALID: zero value, invalid
          - SNAPSHOT_STATUS_CREATING: the snapshot is being created
@@ -32731,6 +34197,7 @@ components:
          - SNAPSHOT_STATUS_MIGRATING: the snapshot is being migrated
          - SNAPSHOT_STATUS_DELETING: the snapshot is being deleted
          - SNAPSHOT_STATUS_DELETED: the snapshot is deleted
+         - SNAPSHOT_STATUS_ERROR: the snapshot could not be created
       type: string
     SnapshotType:
       default: SNAPSHOT_TYPE_INVALID
@@ -33221,29 +34688,6 @@ components:
           format: date-time
           type: string
       type: object
-    ktest.TestAnonReply:
-      type: object
-    ktest.TestAuthReply:
-      example:
-        workspace_id: workspace_id
-        payload: payload
-        user_id: user_id
-        organization_id: organization_id
-      properties:
-        payload:
-          type: string
-        user_id:
-          type: string
-        organization_id:
-          type: string
-        workspace_id:
-          type: string
-      type: object
-    ktest.TestAuthRequest:
-      properties:
-        payload:
-          type: string
-      type: object
     ExecCommandIO:
       example:
         data: data
@@ -33619,6 +35063,7 @@ x-tagGroups:
   - activity
   - Apps
   - Services
+  - ServiceViews
   - Deployments
   - Archives
   - RegionalDeployments

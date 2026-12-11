@@ -28,6 +28,7 @@
         "activity",
         "Apps",
         "Services",
+        "ServiceViews",
         "Deployments",
         "Archives",
         "RegionalDeployments",
@@ -7001,6 +7002,42 @@
         ]
       }
     },
+    "/v1/quotas/organizations/{organization_id}/{workspace_id}/quotas": {
+      "get": {
+        "operationId": "GetOrganizationWorkspaceQuotas",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/kmeta.GetOrganizationWorkspaceQuotasReply"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "organization_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Quotas"
+        ]
+      }
+    },
     "/v1/search": {
       "get": {
         "summary": "Search",
@@ -7763,6 +7800,108 @@
       }
     },
     "/v1/archives": {
+      "get": {
+        "summary": "List Archives",
+        "description": "List the archives of the organization, most recent first.",
+        "operationId": "ListArchives",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListArchivesReply"
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "schema": {
+              "$ref": "#/definitions/ErrorWithFields"
+            }
+          },
+          "401": {
+            "description": "Returned when the token is not valid.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "403": {
+            "description": "Returned when the user does not have permission to access the resource.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "404": {
+            "description": "Returned when the resource does not exist.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "500": {
+            "description": "Returned in case of server error.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "503": {
+            "description": "Service is unavailable.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "description": "(Optional) The number of items to return",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "offset",
+            "description": "(Optional) The offset in the list of items to return",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "ids",
+            "description": "(Optional) Filter on archive ids",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "statuses",
+            "description": "(Optional) Filter by archive status\n\n - ARCHIVE_STATUS_INVALID: zero value, invalid\n - ARCHIVE_STATUS_HEALTHY: the archive can be deployed and downloaded\n - ARCHIVE_STATUS_DELETING: the archive is waiting for its file to be removed\n - ARCHIVE_STATUS_DELETED: the archive and its file are deleted",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "ARCHIVE_STATUS_INVALID",
+                "ARCHIVE_STATUS_HEALTHY",
+                "ARCHIVE_STATUS_DELETING",
+                "ARCHIVE_STATUS_DELETED"
+              ]
+            },
+            "collectionFormat": "multi"
+          }
+        ],
+        "tags": [
+          "Archives"
+        ]
+      },
       "post": {
         "summary": "Create Archive",
         "description": "Create a signed URL to upload an archive.",
@@ -9804,6 +9943,149 @@
         ],
         "tags": [
           "Instances"
+        ]
+      }
+    },
+    "/v1/model_catalog/models": {
+      "get": {
+        "summary": "List the models of the catalog",
+        "operationId": "ListModels",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/ListModelsReply"
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "schema": {
+              "$ref": "#/definitions/ErrorWithFields"
+            }
+          },
+          "401": {
+            "description": "Returned when the token is not valid.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "403": {
+            "description": "Returned when the user does not have permission to access the resource.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "404": {
+            "description": "Returned when the resource does not exist.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "500": {
+            "description": "Returned in case of server error.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "503": {
+            "description": "Service is unavailable.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "description": "(Optional) The number of items to return",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "offset",
+            "description": "(Optional) The offset in the list of item to return",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "ModelCatalog"
+        ]
+      }
+    },
+    "/v1/model_catalog/models/{id}": {
+      "get": {
+        "summary": "Get a model of the catalog",
+        "operationId": "GetModel",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/GetModelReply"
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "schema": {
+              "$ref": "#/definitions/ErrorWithFields"
+            }
+          },
+          "401": {
+            "description": "Returned when the token is not valid.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "403": {
+            "description": "Returned when the user does not have permission to access the resource.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "404": {
+            "description": "Returned when the resource does not exist.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "500": {
+            "description": "Returned in case of server error.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "503": {
+            "description": "Service is unavailable.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "description": "The id of the model",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "ModelCatalog"
         ]
       }
     },
@@ -12352,7 +12634,8 @@
                 "WEB",
                 "WORKER",
                 "DATABASE",
-                "SANDBOX"
+                "SANDBOX",
+                "INFERENCE"
               ]
             },
             "collectionFormat": "multi"
@@ -13306,6 +13589,255 @@
         ]
       }
     },
+    "/v1/views/services": {
+      "get": {
+        "summary": "Query the Services view",
+        "description": "Unstable: this endpoint may change without notice.\n\nReturns Services with their App and Deployment state. Filters, search,\nsorting, grouping, counts and facets are all computed on the full\nauthorized result before pagination.",
+        "operationId": "QueryServicesView",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/QueryServicesViewReply"
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "schema": {
+              "$ref": "#/definitions/ErrorWithFields"
+            }
+          },
+          "401": {
+            "description": "Returned when the token is not valid.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "403": {
+            "description": "Returned when the user does not have permission to access the resource.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "404": {
+            "description": "Returned when the resource does not exist.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "500": {
+            "description": "Returned in case of server error.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "503": {
+            "description": "Service is unavailable.",
+            "schema": {
+              "$ref": "#/definitions/Error"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "search",
+            "description": "(Optional) Case-insensitive search on the Service name and the App name",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "filters.types",
+            "description": "(Optional) Filter on Service types",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "INVALID_TYPE",
+                "WEB",
+                "WORKER",
+                "DATABASE",
+                "SANDBOX",
+                "INFERENCE"
+              ]
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "filters.statuses",
+            "description": "(Optional) Filter on Service statuses",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "STARTING",
+                "HEALTHY",
+                "DEGRADED",
+                "UNHEALTHY",
+                "DELETING",
+                "DELETED",
+                "PAUSING",
+                "PAUSED",
+                "RESUMING"
+              ]
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "filters.regions",
+            "description": "(Optional) Filter on regions of the latest Deployment",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "filters.app_ids",
+            "description": "(Optional) Filter on App ids",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "filters.active_deployment_states",
+            "description": "(Optional) Filter on active Deployment states\n\n - SLEEPING: The active Deployment is scaled to zero and wakes up on traffic",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "NONE",
+                "STARTING",
+                "HEALTHY",
+                "DEGRADED",
+                "UNHEALTHY",
+                "STOPPING",
+                "PAUSED",
+                "SLEEPING"
+              ]
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "filters.latest_deployment_states",
+            "description": "(Optional) Filter on latest Deployment states",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "NONE",
+                "STARTING",
+                "STOPPING",
+                "FAILED"
+              ]
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "filters.needs_attention",
+            "description": "(Optional) Filter on Services that need attention",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "sort.field",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "CREATED_AT",
+              "UPDATED_AT",
+              "NAME",
+              "APP_NAME",
+              "ACTIVE_DEPLOYMENT_STATE",
+              "LATEST_DEPLOYMENT_STATE"
+            ],
+            "default": "CREATED_AT"
+          },
+          {
+            "name": "sort.direction",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "default": "ASC"
+          },
+          {
+            "name": "group_by",
+            "description": "(Optional) Group rows by App. Groups are ordered by App name and keep a\nstable order across pages. Pagination always counts Services",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "NO_GROUP",
+              "APP"
+            ],
+            "default": "NO_GROUP"
+          },
+          {
+            "name": "limit",
+            "description": "(Optional) The number of items to return",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "offset",
+            "description": "(Optional) The offset in the list of item to return",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "facets",
+            "description": "(Optional) Facets to compute on the full result",
+            "in": "query",
+            "required": false,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "TYPE",
+                "STATUS",
+                "REGION",
+                "APP",
+                "ACTIVE_DEPLOYMENT_STATE",
+                "LATEST_DEPLOYMENT_STATE",
+                "NEEDS_ATTENTION"
+              ]
+            },
+            "collectionFormat": "multi"
+          }
+        ],
+        "tags": [
+          "ServiceViews"
+        ]
+      }
+    },
     "/v1/snapshots": {
       "get": {
         "summary": "List all Snapshots",
@@ -13384,7 +13916,7 @@
           },
           {
             "name": "statuses",
-            "description": "(Optional) Filter by status\n\n - SNAPSHOT_STATUS_INVALID: zero value, invalid\n - SNAPSHOT_STATUS_CREATING: the snapshot is being created\n - SNAPSHOT_STATUS_AVAILABLE: the snapshot is complete and available\n - SNAPSHOT_STATUS_MIGRATING: the snapshot is being migrated\n - SNAPSHOT_STATUS_DELETING: the snapshot is being deleted\n - SNAPSHOT_STATUS_DELETED: the snapshot is deleted",
+            "description": "(Optional) Filter by status\n\n - SNAPSHOT_STATUS_INVALID: zero value, invalid\n - SNAPSHOT_STATUS_CREATING: the snapshot is being created\n - SNAPSHOT_STATUS_AVAILABLE: the snapshot is complete and available\n - SNAPSHOT_STATUS_MIGRATING: the snapshot is being migrated\n - SNAPSHOT_STATUS_DELETING: the snapshot is being deleted\n - SNAPSHOT_STATUS_DELETED: the snapshot is deleted\n - SNAPSHOT_STATUS_ERROR: the snapshot could not be created",
             "in": "query",
             "required": false,
             "type": "array",
@@ -13396,7 +13928,8 @@
                 "SNAPSHOT_STATUS_AVAILABLE",
                 "SNAPSHOT_STATUS_MIGRATING",
                 "SNAPSHOT_STATUS_DELETING",
-                "SNAPSHOT_STATUS_DELETED"
+                "SNAPSHOT_STATUS_DELETED",
+                "SNAPSHOT_STATUS_ERROR"
               ]
             },
             "collectionFormat": "multi"
@@ -13811,134 +14344,6 @@
         ],
         "tags": [
           "Usages"
-        ]
-      }
-    },
-    "/v1/test/anon": {
-      "get": {
-        "summary": "Test anonymous call",
-        "operationId": "TestAnon",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/ktest.TestAnonReply"
-            }
-          },
-          "400": {
-            "description": "Validation error",
-            "schema": {
-              "$ref": "#/definitions/ErrorWithFields"
-            }
-          },
-          "401": {
-            "description": "Returned when the token is not valid.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "403": {
-            "description": "Returned when the user does not have permission to access the resource.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "404": {
-            "description": "Returned when the resource does not exist.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "500": {
-            "description": "Returned in case of server error.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "503": {
-            "description": "Service is unavailable.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/google.rpc.Status"
-            }
-          }
-        },
-        "tags": [
-          "Test"
-        ]
-      }
-    },
-    "/v1/test/auth": {
-      "post": {
-        "summary": "Test authenticated call",
-        "operationId": "TestAuth",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/ktest.TestAuthReply"
-            }
-          },
-          "400": {
-            "description": "Validation error",
-            "schema": {
-              "$ref": "#/definitions/ErrorWithFields"
-            }
-          },
-          "401": {
-            "description": "Returned when the token is not valid.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "403": {
-            "description": "Returned when the user does not have permission to access the resource.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "404": {
-            "description": "Returned when the resource does not exist.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "500": {
-            "description": "Returned in case of server error.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "503": {
-            "description": "Service is unavailable.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/google.rpc.Status"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/ktest.TestAuthRequest"
-            }
-          }
-        ],
-        "tags": [
-          "Test"
         ]
       }
     },
@@ -16531,6 +16936,11 @@
         "persistent_volumes_disabled": {
           "type": "boolean",
           "description": "When true, persistent volumes are disabled for the organization regardless\nof persistent_volumes_by_region. kaccount's ComputeQuotas omits\npersistent_volumes_by_region when this is set, so the flag must travel\nexplicitly \u2014 otherwise consumers cannot distinguish \"disabled\" from \"no\ncustom quotas\"."
+        },
+        "max_instances_per_service": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Max instances of one service per region: caps scalings min and max and\nmanual scaling. Zero means unset: consumers fall back to the plan default."
         }
       }
     },
@@ -17285,6 +17695,13 @@
         "light_sleep_enabled": {
           "type": "boolean",
           "title": "Is light sleep enabled for this instance type"
+        },
+        "container_runtimes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The container runtimes allowed for this instance type, in preference\norder. Only populated when the runtime-choice feature is enabled, and\nonly for instance types that narrow the region defaults."
         }
       }
     },
@@ -17380,6 +17797,13 @@
         "light_sleep_enabled": {
           "type": "boolean",
           "title": "Is light sleep enabled for this instance type"
+        },
+        "container_runtimes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The container runtimes allowed for this instance type, in preference\norder. Only populated when the runtime-choice feature is enabled, and\nonly for instance types that narrow the region defaults."
         }
       }
     },
@@ -17496,6 +17920,13 @@
         "scope": {
           "type": "string",
           "description": "The scope of the region, continent, metropolitan area, etc."
+        },
+        "container_runtimes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The container runtimes available in this region, in catalog order (the\nfirst one is the region default). Only populated when the runtime-choice\nfeature is enabled."
         }
       }
     },
@@ -17542,6 +17973,13 @@
         "scope": {
           "type": "string",
           "description": "The scope of the region, continent, metropolitan area, etc."
+        },
+        "container_runtimes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "The container runtimes available in this region, in catalog order (the\nfirst one is the region default). Only populated when the runtime-choice\nfeature is enabled."
         }
       }
     },
@@ -17594,6 +18032,14 @@
       "properties": {
         "availability": {
           "$ref": "#/definitions/AvailabilityLevel"
+        }
+      }
+    },
+    "kmeta.GetOrganizationWorkspaceQuotasReply": {
+      "type": "object",
+      "properties": {
+        "quotas": {
+          "$ref": "#/definitions/Quotas"
         }
       }
     },
@@ -18137,7 +18583,7 @@
         },
         "upload_url": {
           "type": "string",
-          "description": "The URL where to upload the archive. This URL is signed and can only be\nused to upload the archive until `valid_until`."
+          "description": "The URL where to upload the archive. This URL is signed and can only be\nused to upload the archive until `valid_until`. The PUT request must\ninclude every header in `upload_headers`."
         },
         "size": {
           "type": "string",
@@ -18165,6 +18611,13 @@
         },
         "status": {
           "$ref": "#/definitions/ArchiveStatus"
+        },
+        "upload_headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "HTTP headers that must be sent with the PUT request to `upload_url`.\nOnly populated when creating an archive."
         }
       }
     },
@@ -18205,6 +18658,37 @@
       "properties": {
         "archive": {
           "$ref": "#/definitions/Archive"
+        }
+      }
+    },
+    "ListArchivesReply": {
+      "type": "object",
+      "properties": {
+        "archives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Archive"
+          },
+          "title": "The collection of archives"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int64",
+          "title": "The limit in the request"
+        },
+        "offset": {
+          "type": "integer",
+          "format": "int64",
+          "title": "The offset in the request"
+        },
+        "count": {
+          "type": "integer",
+          "format": "int64",
+          "title": "The total number of archives matching the filters"
+        },
+        "has_next": {
+          "type": "boolean",
+          "title": "If there are more items after in the collection"
         }
       }
     },
@@ -18464,6 +18948,17 @@
           "type": "integer",
           "format": "int64"
         },
+        "container_runtime": {
+          "type": "string",
+          "description": "Container runtime of the workload: \"runc\", \"kata\" or \"gvisor\". Empty means the region default runtime. \"runc\" is the cluster default runtime."
+        },
+        "image_volumes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DeploymentImageVolume"
+          },
+          "description": "Read-only OCI image volumes. Set only when the model catalog renders an INFERENCE deployment; the public API refuses them."
+        },
         "docker": {
           "$ref": "#/definitions/DockerSource"
         },
@@ -18475,6 +18970,9 @@
         },
         "archive": {
           "$ref": "#/definitions/ArchiveSource"
+        },
+        "model": {
+          "$ref": "#/definitions/ModelSource"
         }
       }
     },
@@ -18485,7 +18983,8 @@
         "WEB",
         "WORKER",
         "DATABASE",
-        "SANDBOX"
+        "SANDBOX",
+        "INFERENCE"
       ],
       "default": "INVALID"
     },
@@ -18542,6 +19041,20 @@
           "$ref": "#/definitions/GRPCHealthCheck"
         }
       }
+    },
+    "DeploymentImageVolume": {
+      "type": "object",
+      "properties": {
+        "image": {
+          "type": "string",
+          "title": "the OCI reference of the image"
+        },
+        "path": {
+          "type": "string",
+          "title": "the path where the image is mounted to"
+        }
+      },
+      "description": "An OCI image mounted read-only in the container, through a Kubernetes image volume."
     },
     "DeploymentInstanceType": {
       "type": "object",
@@ -19010,6 +19523,23 @@
       "default": "MESH_SCOPE_UNSPECIFIED",
       "description": "MeshScope selects which set of services can communicate over the mesh.\nOnly meaningful when the mesh is on (i.e. DeploymentMesh is ENABLED, or\nAUTO and the service is eligible). UNSPECIFIED defers to the\norganization-level default (workspace-scoped since KOYEB-6062, legacy\norganizations opted back to organization scope via\nuse_organization_level_mesh).\n\n - MESH_SCOPE_ORGANIZATION: Private communication between services in the same organization\n(mesh label k-<orgId>).\n - MESH_SCOPE_WORKSPACE: Private communication between services in the same workspace/project\n(mesh label pr_<projectId>).\n - MESH_SCOPE_APP: Private communication between services in the same app\n(mesh label app_<appId>).\n - MESH_SCOPE_CUSTOM: Private communication between services in the same workspace that\nshare the same NetworkPolicy.mesh.name. Server-computed label is\nscoped by workspace, so the same custom name in different workspaces\nnever collides."
     },
+    "ModelSource": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "title": "The slug of the catalog model, e.g. qwen3-0.6b"
+        },
+        "version": {
+          "type": "string",
+          "title": "Set by the platform: the flavor version the service runs, the flavor's\ndefault at create, then pinned. Leave it empty, or send back the pinned\nvalue; an empty version on update moves to the current default"
+        },
+        "flavor": {
+          "type": "string",
+          "title": "The name of the model flavor, e.g. q4-apple"
+        }
+      }
+    },
     "NeonPostgresDatabase": {
       "type": "object",
       "properties": {
@@ -19193,7 +19723,8 @@
         "WEB",
         "WORKER",
         "DATABASE",
-        "SANDBOX"
+        "SANDBOX",
+        "INFERENCE"
       ],
       "default": "INVALID_TYPE"
     },
@@ -20000,6 +20531,10 @@
         },
         "routing_key": {
           "type": "string"
+        },
+        "internal_url": {
+          "type": "string",
+          "title": "In-cluster url of the sandbox gateway, for clients running in the same k8s cluster"
         }
       }
     },
@@ -20557,6 +21092,98 @@
           "title": "The order in the request"
         }
       }
+    },
+    "GetModelReply": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "$ref": "#/definitions/ModelCatalogModel"
+        }
+      }
+    },
+    "ListModelsReply": {
+      "type": "object",
+      "properties": {
+        "models": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ModelCatalogModel"
+          },
+          "title": "The models that have at least one available flavor"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int64",
+          "title": "The limit in the request"
+        },
+        "offset": {
+          "type": "integer",
+          "format": "int64",
+          "title": "The offset in the request"
+        },
+        "has_next": {
+          "type": "boolean",
+          "title": "If there is more items after in the collection"
+        }
+      }
+    },
+    "ModelCatalogFlavor": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "The identifier of the flavor"
+        },
+        "name": {
+          "type": "string",
+          "title": "The name of the flavor, unique within its model"
+        },
+        "instance_type": {
+          "type": "string",
+          "title": "The instance type the flavor runs on"
+        },
+        "quantization": {
+          "type": "string",
+          "title": "The quantization of the weights, e.g. fp8"
+        },
+        "profile": {
+          "type": "string",
+          "title": "The optional profile of the flavor, e.g. low_latency"
+        }
+      },
+      "description": "A flavor is a way to run a model: an instance type, a quantization and an\noptional profile."
+    },
+    "ModelCatalogModel": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "title": "The identifier of the model"
+        },
+        "slug": {
+          "type": "string",
+          "title": "The unique slug of the model, e.g. mistral-small-3.2"
+        },
+        "display_name": {
+          "type": "string",
+          "title": "The human readable name of the model"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "The capabilities of the model, e.g. chat, vision, tools"
+        },
+        "flavors": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ModelCatalogFlavor"
+          },
+          "title": "The flavors the model is available in"
+        }
+      },
+      "description": "A model of the catalog, with the flavors it can be deployed with."
     },
     "CreatePersistentVolumeReply": {
       "type": "object",
@@ -21351,6 +21978,17 @@
           "type": "integer",
           "format": "int64"
         },
+        "container_runtime": {
+          "type": "string",
+          "description": "Container runtime resolved at fan-out: the workload value, or the region default runtime when the workload leaves it empty. Empty only on regional deployments created before the field existed."
+        },
+        "image_volumes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/DeploymentImageVolume"
+          },
+          "description": "Read-only OCI image volumes, copied from the rendered deployment definition."
+        },
         "docker": {
           "$ref": "#/definitions/DockerSource"
         },
@@ -21369,7 +22007,8 @@
         "WEB",
         "WORKER",
         "_",
-        "SANDBOX"
+        "SANDBOX",
+        "INFERENCE"
       ],
       "default": "INVALID",
       "title": "- _: We match with DeploymentDefinition.Type, so we skip 3 which is DATABASE"
@@ -22203,6 +22842,385 @@
       "type": "object",
       "title": "Empty reply - success is indicated by no error"
     },
+    "QueryServicesViewFilters": {
+      "type": "object",
+      "properties": {
+        "types": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Service.Type"
+          },
+          "title": "(Optional) Filter on Service types"
+        },
+        "statuses": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Service.Status"
+          },
+          "title": "(Optional) Filter on Service statuses"
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "(Optional) Filter on regions of the latest Deployment"
+        },
+        "app_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "(Optional) Filter on App ids"
+        },
+        "active_deployment_states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ServiceViewActiveDeployment.State"
+          },
+          "title": "(Optional) Filter on active Deployment states"
+        },
+        "latest_deployment_states": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ServiceViewLatestDeployment.State"
+          },
+          "title": "(Optional) Filter on latest Deployment states"
+        },
+        "needs_attention": {
+          "type": "boolean",
+          "title": "(Optional) Filter on Services that need attention"
+        }
+      }
+    },
+    "QueryServicesViewReply": {
+      "type": "object",
+      "properties": {
+        "services": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ServiceViewRow"
+          }
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ServiceViewGroup"
+          },
+          "title": "Groups present in this page, with counts computed on the full result"
+        },
+        "facets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ServiceViewFacet"
+          },
+          "title": "Facets computed on the full result, ignoring the filter on the facet itself"
+        },
+        "limit": {
+          "type": "integer",
+          "format": "int64",
+          "title": "The limit in the request"
+        },
+        "offset": {
+          "type": "integer",
+          "format": "int64",
+          "title": "The offset in the request"
+        },
+        "count": {
+          "type": "integer",
+          "format": "int64",
+          "title": "The total number of Services matching the query"
+        },
+        "has_next": {
+          "type": "boolean",
+          "title": "If there is more items after in the collection"
+        }
+      }
+    },
+    "QueryServicesViewSort": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "$ref": "#/definitions/QueryServicesViewSort.Field"
+        },
+        "direction": {
+          "$ref": "#/definitions/QueryServicesViewSort.Direction"
+        }
+      }
+    },
+    "QueryServicesViewSort.Direction": {
+      "type": "string",
+      "enum": [
+        "ASC",
+        "DESC"
+      ],
+      "default": "ASC"
+    },
+    "QueryServicesViewSort.Field": {
+      "type": "string",
+      "enum": [
+        "CREATED_AT",
+        "UPDATED_AT",
+        "NAME",
+        "APP_NAME",
+        "ACTIVE_DEPLOYMENT_STATE",
+        "LATEST_DEPLOYMENT_STATE"
+      ],
+      "default": "CREATED_AT",
+      "title": "ACTIVE_DEPLOYMENT_STATE and LATEST_DEPLOYMENT_STATE sort by severity, the\nmost urgent first in ascending order. NONE states are always last"
+    },
+    "ServiceViewActiveDeployment": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "$ref": "#/definitions/ServiceViewActiveDeployment.State"
+        },
+        "id": {
+          "type": "string",
+          "title": "Unset when the Service has no active Deployment"
+        },
+        "missing": {
+          "type": "boolean",
+          "title": "True when the Service references an active Deployment that cannot be found"
+        },
+        "status": {
+          "$ref": "#/definitions/Deployment.Status"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "ServiceViewActiveDeployment.State": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "STARTING",
+        "HEALTHY",
+        "DEGRADED",
+        "UNHEALTHY",
+        "STOPPING",
+        "PAUSED",
+        "SLEEPING"
+      ],
+      "default": "NONE",
+      "description": "- SLEEPING: The active Deployment is scaled to zero and wakes up on traffic",
+      "title": "The Deployment currently serving the Service, from the product point of view"
+    },
+    "ServiceViewApp": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "ServiceViewFacet": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/definitions/ServiceViewFacet.Kind"
+        },
+        "values": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ServiceViewFacet.Value"
+          }
+        }
+      }
+    },
+    "ServiceViewFacet.Kind": {
+      "type": "string",
+      "enum": [
+        "TYPE",
+        "STATUS",
+        "REGION",
+        "APP",
+        "ACTIVE_DEPLOYMENT_STATE",
+        "LATEST_DEPLOYMENT_STATE",
+        "NEEDS_ATTENTION"
+      ],
+      "default": "TYPE"
+    },
+    "ServiceViewFacet.Value": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "string",
+          "title": "The value to use in the matching filter"
+        },
+        "label": {
+          "type": "string",
+          "title": "A display label when the value is an identifier, e.g. the App name"
+        },
+        "count": {
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "ServiceViewGroup": {
+      "type": "object",
+      "properties": {
+        "by": {
+          "$ref": "#/definitions/ServiceViewGroup.By"
+        },
+        "key": {
+          "type": "string",
+          "title": "The group key, e.g. the App id"
+        },
+        "label": {
+          "type": "string",
+          "title": "The group label, e.g. the App name"
+        },
+        "count": {
+          "type": "integer",
+          "format": "int64",
+          "title": "The number of Services of this group matching the query"
+        }
+      }
+    },
+    "ServiceViewGroup.By": {
+      "type": "string",
+      "enum": [
+        "NO_GROUP",
+        "APP"
+      ],
+      "default": "NO_GROUP"
+    },
+    "ServiceViewLatestDeployment": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "$ref": "#/definitions/ServiceViewLatestDeployment.State"
+        },
+        "id": {
+          "type": "string",
+          "title": "Unset when the Service has no latest Deployment"
+        },
+        "missing": {
+          "type": "boolean",
+          "title": "True when the Service references a latest Deployment that cannot be found"
+        },
+        "status": {
+          "$ref": "#/definitions/Deployment.Status"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "ServiceViewLatestDeployment.State": {
+      "type": "string",
+      "enum": [
+        "NONE",
+        "STARTING",
+        "STOPPING",
+        "FAILED"
+      ],
+      "default": "NONE",
+      "title": "The state of the latest Deployment when it differs from the active one"
+    },
+    "ServiceViewRow": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/definitions/Service.Type"
+        },
+        "status": {
+          "$ref": "#/definitions/Service.Status"
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "app_id": {
+          "type": "string"
+        },
+        "app": {
+          "$ref": "#/definitions/ServiceViewApp",
+          "title": "The App of the Service"
+        },
+        "active_deployment": {
+          "$ref": "#/definitions/ServiceViewActiveDeployment"
+        },
+        "latest_deployment": {
+          "$ref": "#/definitions/ServiceViewLatestDeployment"
+        },
+        "needs_attention": {
+          "type": "boolean",
+          "title": "True when the active Deployment state is UNHEALTHY or DEGRADED, or the latest Deployment state is FAILED"
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "Regions of the latest Deployment"
+        },
+        "instance_type": {
+          "type": "string",
+          "title": "Instance type of the latest Deployment"
+        },
+        "source": {
+          "$ref": "#/definitions/ServiceViewSource",
+          "title": "Source of the latest Deployment"
+        }
+      }
+    },
+    "ServiceViewSource": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/ServiceViewSource.Type"
+        },
+        "reference": {
+          "type": "string",
+          "title": "The docker image, the git repository or the model id"
+        }
+      }
+    },
+    "ServiceViewSource.Type": {
+      "type": "string",
+      "enum": [
+        "UNKNOWN",
+        "DOCKER",
+        "GIT",
+        "ARCHIVE",
+        "DATABASE",
+        "MODEL"
+      ],
+      "default": "UNKNOWN"
+    },
     "CreateSnapshotReply": {
       "type": "object",
       "properties": {
@@ -22328,10 +23346,11 @@
         "SNAPSHOT_STATUS_AVAILABLE",
         "SNAPSHOT_STATUS_MIGRATING",
         "SNAPSHOT_STATUS_DELETING",
-        "SNAPSHOT_STATUS_DELETED"
+        "SNAPSHOT_STATUS_DELETED",
+        "SNAPSHOT_STATUS_ERROR"
       ],
       "default": "SNAPSHOT_STATUS_INVALID",
-      "title": "- SNAPSHOT_STATUS_INVALID: zero value, invalid\n - SNAPSHOT_STATUS_CREATING: the snapshot is being created\n - SNAPSHOT_STATUS_AVAILABLE: the snapshot is complete and available\n - SNAPSHOT_STATUS_MIGRATING: the snapshot is being migrated\n - SNAPSHOT_STATUS_DELETING: the snapshot is being deleted\n - SNAPSHOT_STATUS_DELETED: the snapshot is deleted"
+      "title": "- SNAPSHOT_STATUS_INVALID: zero value, invalid\n - SNAPSHOT_STATUS_CREATING: the snapshot is being created\n - SNAPSHOT_STATUS_AVAILABLE: the snapshot is complete and available\n - SNAPSHOT_STATUS_MIGRATING: the snapshot is being migrated\n - SNAPSHOT_STATUS_DELETING: the snapshot is being deleted\n - SNAPSHOT_STATUS_DELETED: the snapshot is deleted\n - SNAPSHOT_STATUS_ERROR: the snapshot could not be created"
     },
     "SnapshotType": {
       "type": "string",
@@ -22590,34 +23609,6 @@
         "terminated_at": {
           "type": "string",
           "format": "date-time"
-        }
-      }
-    },
-    "ktest.TestAnonReply": {
-      "type": "object"
-    },
-    "ktest.TestAuthReply": {
-      "type": "object",
-      "properties": {
-        "payload": {
-          "type": "string"
-        },
-        "user_id": {
-          "type": "string"
-        },
-        "organization_id": {
-          "type": "string"
-        },
-        "workspace_id": {
-          "type": "string"
-        }
-      }
-    },
-    "ktest.TestAuthRequest": {
-      "type": "object",
-      "properties": {
-        "payload": {
-          "type": "string"
         }
       }
     },

@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **Datacenters** | Pointer to **[]string** |  | [optional] 
 **VolumesEnabled** | Pointer to **bool** |  | [optional] 
 **Scope** | Pointer to **string** | The scope of the region, continent, metropolitan area, etc. | [optional] 
+**ContainerRuntimes** | Pointer to **[]string** | The container runtimes available in this region, in catalog order (the first one is the region default). Only populated when the runtime-choice feature is enabled. | [optional] 
 
 ## Methods
 
@@ -231,6 +232,31 @@ SetScope sets Scope field to given value.
 `func (o *Region) HasScope() bool`
 
 HasScope returns a boolean if a field has been set.
+
+### GetContainerRuntimes
+
+`func (o *Region) GetContainerRuntimes() []string`
+
+GetContainerRuntimes returns the ContainerRuntimes field if non-nil, zero value otherwise.
+
+### GetContainerRuntimesOk
+
+`func (o *Region) GetContainerRuntimesOk() (*[]string, bool)`
+
+GetContainerRuntimesOk returns a tuple with the ContainerRuntimes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetContainerRuntimes
+
+`func (o *Region) SetContainerRuntimes(v []string)`
+
+SetContainerRuntimes sets ContainerRuntimes field to given value.
+
+### HasContainerRuntimes
+
+`func (o *Region) HasContainerRuntimes() bool`
+
+HasContainerRuntimes returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

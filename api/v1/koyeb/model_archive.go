@@ -21,7 +21,7 @@ type Archive struct {
 	Id *string `json:"id,omitempty"`
 	// Organization owning the archive.
 	OrganizationId *string `json:"organization_id,omitempty"`
-	// The URL where to upload the archive. This URL is signed and can only be used to upload the archive until `valid_until`.
+	// The URL where to upload the archive. This URL is signed and can only be used to upload the archive until `valid_until`. The PUT request must include every header in `upload_headers`.
 	UploadUrl *string `json:"upload_url,omitempty"`
 	// The provisioned space for the archive.
 	Size *string `json:"size,omitempty"`
@@ -34,6 +34,8 @@ type Archive struct {
 	// When download_url expires.
 	DownloadUrlDeadline *time.Time `json:"download_url_deadline,omitempty"`
 	Status *ArchiveStatus `json:"status,omitempty"`
+	// HTTP headers that must be sent with the PUT request to `upload_url`. Only populated when creating an archive.
+	UploadHeaders *map[string]string `json:"upload_headers,omitempty"`
 }
 
 // NewArchive instantiates a new Archive object
@@ -345,6 +347,38 @@ func (o *Archive) SetStatus(v ArchiveStatus) {
 	o.Status = &v
 }
 
+// GetUploadHeaders returns the UploadHeaders field value if set, zero value otherwise.
+func (o *Archive) GetUploadHeaders() map[string]string {
+	if o == nil || isNil(o.UploadHeaders) {
+		var ret map[string]string
+		return ret
+	}
+	return *o.UploadHeaders
+}
+
+// GetUploadHeadersOk returns a tuple with the UploadHeaders field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Archive) GetUploadHeadersOk() (*map[string]string, bool) {
+	if o == nil || isNil(o.UploadHeaders) {
+    return nil, false
+	}
+	return o.UploadHeaders, true
+}
+
+// HasUploadHeaders returns a boolean if a field has been set.
+func (o *Archive) HasUploadHeaders() bool {
+	if o != nil && !isNil(o.UploadHeaders) {
+		return true
+	}
+
+	return false
+}
+
+// SetUploadHeaders gets a reference to the given map[string]string and assigns it to the UploadHeaders field.
+func (o *Archive) SetUploadHeaders(v map[string]string) {
+	o.UploadHeaders = &v
+}
+
 func (o Archive) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if !isNil(o.Id) {
@@ -373,6 +407,9 @@ func (o Archive) MarshalJSON() ([]byte, error) {
 	}
 	if !isNil(o.Status) {
 		toSerialize["status"] = o.Status
+	}
+	if !isNil(o.UploadHeaders) {
+		toSerialize["upload_headers"] = o.UploadHeaders
 	}
 	return json.Marshal(toSerialize)
 }
