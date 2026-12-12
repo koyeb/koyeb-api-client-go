@@ -16,77 +16,83 @@ import (
 	"io/ioutil"
 	"net/http"
 	"net/url"
+	"strings"
 )
 
 
-type TestApi interface {
+type ModelCatalogApi interface {
 
 	/*
-	TestAnon Test anonymous call
+	GetModel Get a model of the catalog (preview)
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiTestAnonRequest
+	@param id The id of the model
+	@return ApiGetModelRequest
 	*/
-	TestAnon(ctx context.Context) ApiTestAnonRequest
+	GetModel(ctx context.Context, id string) ApiGetModelRequest
 
-	// TestAnonExecute executes the request
-	//  @return map[string]interface{}
-	TestAnonExecute(r ApiTestAnonRequest) (map[string]interface{}, *http.Response, error)
+	// GetModelExecute executes the request
+	//  @return GetModelReply
+	GetModelExecute(r ApiGetModelRequest) (*GetModelReply, *http.Response, error)
 
 	/*
-	TestAuth Test authenticated call
+	ListModels List the models of the catalog (preview)
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return ApiTestAuthRequest
+	@return ApiListModelsRequest
 	*/
-	TestAuth(ctx context.Context) ApiTestAuthRequest
+	ListModels(ctx context.Context) ApiListModelsRequest
 
-	// TestAuthExecute executes the request
-	//  @return KtestTestAuthReply
-	TestAuthExecute(r ApiTestAuthRequest) (*KtestTestAuthReply, *http.Response, error)
+	// ListModelsExecute executes the request
+	//  @return ListModelsReply
+	ListModelsExecute(r ApiListModelsRequest) (*ListModelsReply, *http.Response, error)
 }
 
-// TestApiService TestApi service
-type TestApiService service
+// ModelCatalogApiService ModelCatalogApi service
+type ModelCatalogApiService service
 
-type ApiTestAnonRequest struct {
+type ApiGetModelRequest struct {
 	ctx context.Context
-	ApiService TestApi
+	ApiService ModelCatalogApi
+	id string
 }
 
-func (r ApiTestAnonRequest) Execute() (map[string]interface{}, *http.Response, error) {
-	return r.ApiService.TestAnonExecute(r)
+func (r ApiGetModelRequest) Execute() (*GetModelReply, *http.Response, error) {
+	return r.ApiService.GetModelExecute(r)
 }
 
 /*
-TestAnon Test anonymous call
+GetModel Get a model of the catalog (preview)
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiTestAnonRequest
+ @param id The id of the model
+ @return ApiGetModelRequest
 */
-func (a *TestApiService) TestAnon(ctx context.Context) ApiTestAnonRequest {
-	return ApiTestAnonRequest{
+func (a *ModelCatalogApiService) GetModel(ctx context.Context, id string) ApiGetModelRequest {
+	return ApiGetModelRequest{
 		ApiService: a,
 		ctx: ctx,
+		id: id,
 	}
 }
 
 // Execute executes the request
-//  @return map[string]interface{}
-func (a *TestApiService) TestAnonExecute(r ApiTestAnonRequest) (map[string]interface{}, *http.Response, error) {
+//  @return GetModelReply
+func (a *ModelCatalogApiService) GetModelExecute(r ApiGetModelRequest) (*GetModelReply, *http.Response, error) {
 	var (
 		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  map[string]interface{}
+		localVarReturnValue  *GetModelReply
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TestApiService.TestAnon")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ModelCatalogApiService.GetModel")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/v1/test/anon"
+	localVarPath := localBasePath + "/v0/model_catalog/models/{id}"
+	localVarPath = strings.Replace(localVarPath, "{"+"id"+"}", url.PathEscape(parameterToString(r.id, "")), -1)
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -234,58 +240,69 @@ func (a *TestApiService) TestAnonExecute(r ApiTestAnonRequest) (map[string]inter
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type ApiTestAuthRequest struct {
+type ApiListModelsRequest struct {
 	ctx context.Context
-	ApiService TestApi
-	body *KtestTestAuthRequest
+	ApiService ModelCatalogApi
+	limit *string
+	offset *string
 }
 
-func (r ApiTestAuthRequest) Body(body KtestTestAuthRequest) ApiTestAuthRequest {
-	r.body = &body
+// (Optional) The number of items to return
+func (r ApiListModelsRequest) Limit(limit string) ApiListModelsRequest {
+	r.limit = &limit
 	return r
 }
 
-func (r ApiTestAuthRequest) Execute() (*KtestTestAuthReply, *http.Response, error) {
-	return r.ApiService.TestAuthExecute(r)
+// (Optional) The offset in the list of item to return
+func (r ApiListModelsRequest) Offset(offset string) ApiListModelsRequest {
+	r.offset = &offset
+	return r
+}
+
+func (r ApiListModelsRequest) Execute() (*ListModelsReply, *http.Response, error) {
+	return r.ApiService.ListModelsExecute(r)
 }
 
 /*
-TestAuth Test authenticated call
+ListModels List the models of the catalog (preview)
 
  @param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
- @return ApiTestAuthRequest
+ @return ApiListModelsRequest
 */
-func (a *TestApiService) TestAuth(ctx context.Context) ApiTestAuthRequest {
-	return ApiTestAuthRequest{
+func (a *ModelCatalogApiService) ListModels(ctx context.Context) ApiListModelsRequest {
+	return ApiListModelsRequest{
 		ApiService: a,
 		ctx: ctx,
 	}
 }
 
 // Execute executes the request
-//  @return KtestTestAuthReply
-func (a *TestApiService) TestAuthExecute(r ApiTestAuthRequest) (*KtestTestAuthReply, *http.Response, error) {
+//  @return ListModelsReply
+func (a *ModelCatalogApiService) ListModelsExecute(r ApiListModelsRequest) (*ListModelsReply, *http.Response, error) {
 	var (
-		localVarHTTPMethod   = http.MethodPost
+		localVarHTTPMethod   = http.MethodGet
 		localVarPostBody     interface{}
 		formFiles            []formFile
-		localVarReturnValue  *KtestTestAuthReply
+		localVarReturnValue  *ListModelsReply
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TestApiService.TestAuth")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ModelCatalogApiService.ListModels")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/v1/test/auth"
+	localVarPath := localBasePath + "/v0/model_catalog/models"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.body == nil {
-		return localVarReturnValue, nil, reportError("body is required and must be specified")
-	}
 
+	if r.limit != nil {
+		localVarQueryParams.Add("limit", parameterToString(*r.limit, ""))
+	}
+	if r.offset != nil {
+		localVarQueryParams.Add("offset", parameterToString(*r.offset, ""))
+	}
 	// to determine the Content-Type header
 	localVarHTTPContentTypes := []string{}
 
@@ -303,8 +320,6 @@ func (a *TestApiService) TestAuthExecute(r ApiTestAuthRequest) (*KtestTestAuthRe
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
-	// body params
-	localVarPostBody = r.body
 	if r.ctx != nil {
 		// API Key Authentication
 		if auth, ok := r.ctx.Value(ContextAPIKeys).(map[string]APIKey); ok {

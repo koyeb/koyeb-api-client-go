@@ -34,10 +34,15 @@ type DeploymentDefinition struct {
 	Mesh *DeploymentMesh `json:"mesh,omitempty"`
 	NetworkPolicy *NetworkPolicy `json:"network_policy,omitempty"`
 	KillTimeoutSecs *int64 `json:"kill_timeout_secs,omitempty"`
+	// Container runtime of the workload: \"runc\", \"kata\" or \"gvisor\". Empty means the region default runtime. \"runc\" is the cluster default runtime.
+	ContainerRuntime *string `json:"container_runtime,omitempty"`
+	// Read-only OCI image volumes. Set only when the model catalog renders an INFERENCE deployment; the public API refuses them.
+	ImageVolumes []DeploymentImageVolume `json:"image_volumes,omitempty"`
 	Docker *DockerSource `json:"docker,omitempty"`
 	Git *GitSource `json:"git,omitempty"`
 	Database *DatabaseSource `json:"database,omitempty"`
 	Archive *ArchiveSource `json:"archive,omitempty"`
+	Model *ModelSource `json:"model,omitempty"`
 }
 
 // NewDeploymentDefinition instantiates a new DeploymentDefinition object
@@ -609,6 +614,70 @@ func (o *DeploymentDefinition) SetKillTimeoutSecs(v int64) {
 	o.KillTimeoutSecs = &v
 }
 
+// GetContainerRuntime returns the ContainerRuntime field value if set, zero value otherwise.
+func (o *DeploymentDefinition) GetContainerRuntime() string {
+	if o == nil || isNil(o.ContainerRuntime) {
+		var ret string
+		return ret
+	}
+	return *o.ContainerRuntime
+}
+
+// GetContainerRuntimeOk returns a tuple with the ContainerRuntime field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeploymentDefinition) GetContainerRuntimeOk() (*string, bool) {
+	if o == nil || isNil(o.ContainerRuntime) {
+    return nil, false
+	}
+	return o.ContainerRuntime, true
+}
+
+// HasContainerRuntime returns a boolean if a field has been set.
+func (o *DeploymentDefinition) HasContainerRuntime() bool {
+	if o != nil && !isNil(o.ContainerRuntime) {
+		return true
+	}
+
+	return false
+}
+
+// SetContainerRuntime gets a reference to the given string and assigns it to the ContainerRuntime field.
+func (o *DeploymentDefinition) SetContainerRuntime(v string) {
+	o.ContainerRuntime = &v
+}
+
+// GetImageVolumes returns the ImageVolumes field value if set, zero value otherwise.
+func (o *DeploymentDefinition) GetImageVolumes() []DeploymentImageVolume {
+	if o == nil || isNil(o.ImageVolumes) {
+		var ret []DeploymentImageVolume
+		return ret
+	}
+	return o.ImageVolumes
+}
+
+// GetImageVolumesOk returns a tuple with the ImageVolumes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeploymentDefinition) GetImageVolumesOk() ([]DeploymentImageVolume, bool) {
+	if o == nil || isNil(o.ImageVolumes) {
+    return nil, false
+	}
+	return o.ImageVolumes, true
+}
+
+// HasImageVolumes returns a boolean if a field has been set.
+func (o *DeploymentDefinition) HasImageVolumes() bool {
+	if o != nil && !isNil(o.ImageVolumes) {
+		return true
+	}
+
+	return false
+}
+
+// SetImageVolumes gets a reference to the given []DeploymentImageVolume and assigns it to the ImageVolumes field.
+func (o *DeploymentDefinition) SetImageVolumes(v []DeploymentImageVolume) {
+	o.ImageVolumes = v
+}
+
 // GetDocker returns the Docker field value if set, zero value otherwise.
 func (o *DeploymentDefinition) GetDocker() DockerSource {
 	if o == nil || isNil(o.Docker) {
@@ -737,6 +806,38 @@ func (o *DeploymentDefinition) SetArchive(v ArchiveSource) {
 	o.Archive = &v
 }
 
+// GetModel returns the Model field value if set, zero value otherwise.
+func (o *DeploymentDefinition) GetModel() ModelSource {
+	if o == nil || isNil(o.Model) {
+		var ret ModelSource
+		return ret
+	}
+	return *o.Model
+}
+
+// GetModelOk returns a tuple with the Model field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeploymentDefinition) GetModelOk() (*ModelSource, bool) {
+	if o == nil || isNil(o.Model) {
+    return nil, false
+	}
+	return o.Model, true
+}
+
+// HasModel returns a boolean if a field has been set.
+func (o *DeploymentDefinition) HasModel() bool {
+	if o != nil && !isNil(o.Model) {
+		return true
+	}
+
+	return false
+}
+
+// SetModel gets a reference to the given ModelSource and assigns it to the Model field.
+func (o *DeploymentDefinition) SetModel(v ModelSource) {
+	o.Model = &v
+}
+
 func (o DeploymentDefinition) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if !isNil(o.Name) {
@@ -790,6 +891,12 @@ func (o DeploymentDefinition) MarshalJSON() ([]byte, error) {
 	if !isNil(o.KillTimeoutSecs) {
 		toSerialize["kill_timeout_secs"] = o.KillTimeoutSecs
 	}
+	if !isNil(o.ContainerRuntime) {
+		toSerialize["container_runtime"] = o.ContainerRuntime
+	}
+	if !isNil(o.ImageVolumes) {
+		toSerialize["image_volumes"] = o.ImageVolumes
+	}
 	if !isNil(o.Docker) {
 		toSerialize["docker"] = o.Docker
 	}
@@ -801,6 +908,9 @@ func (o DeploymentDefinition) MarshalJSON() ([]byte, error) {
 	}
 	if !isNil(o.Archive) {
 		toSerialize["archive"] = o.Archive
+	}
+	if !isNil(o.Model) {
+		toSerialize["model"] = o.Model
 	}
 	return json.Marshal(toSerialize)
 }

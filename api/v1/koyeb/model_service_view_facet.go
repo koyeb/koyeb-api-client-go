@@ -14,208 +14,140 @@ import (
 	"encoding/json"
 )
 
-// KtestTestAuthReply struct for KtestTestAuthReply
-type KtestTestAuthReply struct {
-	Payload *string `json:"payload,omitempty"`
-	UserId *string `json:"user_id,omitempty"`
-	OrganizationId *string `json:"organization_id,omitempty"`
-	WorkspaceId *string `json:"workspace_id,omitempty"`
+// ServiceViewFacet struct for ServiceViewFacet
+type ServiceViewFacet struct {
+	Kind *ServiceViewFacetKind `json:"kind,omitempty"`
+	Values []ServiceViewFacetValue `json:"values,omitempty"`
 }
 
-// NewKtestTestAuthReply instantiates a new KtestTestAuthReply object
+// NewServiceViewFacet instantiates a new ServiceViewFacet object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewKtestTestAuthReply() *KtestTestAuthReply {
-	this := KtestTestAuthReply{}
+func NewServiceViewFacet() *ServiceViewFacet {
+	this := ServiceViewFacet{}
+	var kind ServiceViewFacetKind = SERVICEVIEWFACETKIND_TYPE
+	this.Kind = &kind
 	return &this
 }
 
-// NewKtestTestAuthReplyWithDefaults instantiates a new KtestTestAuthReply object
+// NewServiceViewFacetWithDefaults instantiates a new ServiceViewFacet object
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set
-func NewKtestTestAuthReplyWithDefaults() *KtestTestAuthReply {
-	this := KtestTestAuthReply{}
+func NewServiceViewFacetWithDefaults() *ServiceViewFacet {
+	this := ServiceViewFacet{}
+	var kind ServiceViewFacetKind = SERVICEVIEWFACETKIND_TYPE
+	this.Kind = &kind
 	return &this
 }
 
-// GetPayload returns the Payload field value if set, zero value otherwise.
-func (o *KtestTestAuthReply) GetPayload() string {
-	if o == nil || isNil(o.Payload) {
-		var ret string
+// GetKind returns the Kind field value if set, zero value otherwise.
+func (o *ServiceViewFacet) GetKind() ServiceViewFacetKind {
+	if o == nil || isNil(o.Kind) {
+		var ret ServiceViewFacetKind
 		return ret
 	}
-	return *o.Payload
+	return *o.Kind
 }
 
-// GetPayloadOk returns a tuple with the Payload field value if set, nil otherwise
+// GetKindOk returns a tuple with the Kind field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *KtestTestAuthReply) GetPayloadOk() (*string, bool) {
-	if o == nil || isNil(o.Payload) {
+func (o *ServiceViewFacet) GetKindOk() (*ServiceViewFacetKind, bool) {
+	if o == nil || isNil(o.Kind) {
     return nil, false
 	}
-	return o.Payload, true
+	return o.Kind, true
 }
 
-// HasPayload returns a boolean if a field has been set.
-func (o *KtestTestAuthReply) HasPayload() bool {
-	if o != nil && !isNil(o.Payload) {
+// HasKind returns a boolean if a field has been set.
+func (o *ServiceViewFacet) HasKind() bool {
+	if o != nil && !isNil(o.Kind) {
 		return true
 	}
 
 	return false
 }
 
-// SetPayload gets a reference to the given string and assigns it to the Payload field.
-func (o *KtestTestAuthReply) SetPayload(v string) {
-	o.Payload = &v
+// SetKind gets a reference to the given ServiceViewFacetKind and assigns it to the Kind field.
+func (o *ServiceViewFacet) SetKind(v ServiceViewFacetKind) {
+	o.Kind = &v
 }
 
-// GetUserId returns the UserId field value if set, zero value otherwise.
-func (o *KtestTestAuthReply) GetUserId() string {
-	if o == nil || isNil(o.UserId) {
-		var ret string
+// GetValues returns the Values field value if set, zero value otherwise.
+func (o *ServiceViewFacet) GetValues() []ServiceViewFacetValue {
+	if o == nil || isNil(o.Values) {
+		var ret []ServiceViewFacetValue
 		return ret
 	}
-	return *o.UserId
+	return o.Values
 }
 
-// GetUserIdOk returns a tuple with the UserId field value if set, nil otherwise
+// GetValuesOk returns a tuple with the Values field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *KtestTestAuthReply) GetUserIdOk() (*string, bool) {
-	if o == nil || isNil(o.UserId) {
+func (o *ServiceViewFacet) GetValuesOk() ([]ServiceViewFacetValue, bool) {
+	if o == nil || isNil(o.Values) {
     return nil, false
 	}
-	return o.UserId, true
+	return o.Values, true
 }
 
-// HasUserId returns a boolean if a field has been set.
-func (o *KtestTestAuthReply) HasUserId() bool {
-	if o != nil && !isNil(o.UserId) {
+// HasValues returns a boolean if a field has been set.
+func (o *ServiceViewFacet) HasValues() bool {
+	if o != nil && !isNil(o.Values) {
 		return true
 	}
 
 	return false
 }
 
-// SetUserId gets a reference to the given string and assigns it to the UserId field.
-func (o *KtestTestAuthReply) SetUserId(v string) {
-	o.UserId = &v
+// SetValues gets a reference to the given []ServiceViewFacetValue and assigns it to the Values field.
+func (o *ServiceViewFacet) SetValues(v []ServiceViewFacetValue) {
+	o.Values = v
 }
 
-// GetOrganizationId returns the OrganizationId field value if set, zero value otherwise.
-func (o *KtestTestAuthReply) GetOrganizationId() string {
-	if o == nil || isNil(o.OrganizationId) {
-		var ret string
-		return ret
-	}
-	return *o.OrganizationId
-}
-
-// GetOrganizationIdOk returns a tuple with the OrganizationId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *KtestTestAuthReply) GetOrganizationIdOk() (*string, bool) {
-	if o == nil || isNil(o.OrganizationId) {
-    return nil, false
-	}
-	return o.OrganizationId, true
-}
-
-// HasOrganizationId returns a boolean if a field has been set.
-func (o *KtestTestAuthReply) HasOrganizationId() bool {
-	if o != nil && !isNil(o.OrganizationId) {
-		return true
-	}
-
-	return false
-}
-
-// SetOrganizationId gets a reference to the given string and assigns it to the OrganizationId field.
-func (o *KtestTestAuthReply) SetOrganizationId(v string) {
-	o.OrganizationId = &v
-}
-
-// GetWorkspaceId returns the WorkspaceId field value if set, zero value otherwise.
-func (o *KtestTestAuthReply) GetWorkspaceId() string {
-	if o == nil || isNil(o.WorkspaceId) {
-		var ret string
-		return ret
-	}
-	return *o.WorkspaceId
-}
-
-// GetWorkspaceIdOk returns a tuple with the WorkspaceId field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *KtestTestAuthReply) GetWorkspaceIdOk() (*string, bool) {
-	if o == nil || isNil(o.WorkspaceId) {
-    return nil, false
-	}
-	return o.WorkspaceId, true
-}
-
-// HasWorkspaceId returns a boolean if a field has been set.
-func (o *KtestTestAuthReply) HasWorkspaceId() bool {
-	if o != nil && !isNil(o.WorkspaceId) {
-		return true
-	}
-
-	return false
-}
-
-// SetWorkspaceId gets a reference to the given string and assigns it to the WorkspaceId field.
-func (o *KtestTestAuthReply) SetWorkspaceId(v string) {
-	o.WorkspaceId = &v
-}
-
-func (o KtestTestAuthReply) MarshalJSON() ([]byte, error) {
+func (o ServiceViewFacet) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
-	if !isNil(o.Payload) {
-		toSerialize["payload"] = o.Payload
+	if !isNil(o.Kind) {
+		toSerialize["kind"] = o.Kind
 	}
-	if !isNil(o.UserId) {
-		toSerialize["user_id"] = o.UserId
-	}
-	if !isNil(o.OrganizationId) {
-		toSerialize["organization_id"] = o.OrganizationId
-	}
-	if !isNil(o.WorkspaceId) {
-		toSerialize["workspace_id"] = o.WorkspaceId
+	if !isNil(o.Values) {
+		toSerialize["values"] = o.Values
 	}
 	return json.Marshal(toSerialize)
 }
 
-type NullableKtestTestAuthReply struct {
-	value *KtestTestAuthReply
+type NullableServiceViewFacet struct {
+	value *ServiceViewFacet
 	isSet bool
 }
 
-func (v NullableKtestTestAuthReply) Get() *KtestTestAuthReply {
+func (v NullableServiceViewFacet) Get() *ServiceViewFacet {
 	return v.value
 }
 
-func (v *NullableKtestTestAuthReply) Set(val *KtestTestAuthReply) {
+func (v *NullableServiceViewFacet) Set(val *ServiceViewFacet) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableKtestTestAuthReply) IsSet() bool {
+func (v NullableServiceViewFacet) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableKtestTestAuthReply) Unset() {
+func (v *NullableServiceViewFacet) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableKtestTestAuthReply(val *KtestTestAuthReply) *NullableKtestTestAuthReply {
-	return &NullableKtestTestAuthReply{value: val, isSet: true}
+func NewNullableServiceViewFacet(val *ServiceViewFacet) *NullableServiceViewFacet {
+	return &NullableServiceViewFacet{value: val, isSet: true}
 }
 
-func (v NullableKtestTestAuthReply) MarshalJSON() ([]byte, error) {
+func (v NullableServiceViewFacet) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableKtestTestAuthReply) UnmarshalJSON(src []byte) error {
+func (v *NullableServiceViewFacet) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }

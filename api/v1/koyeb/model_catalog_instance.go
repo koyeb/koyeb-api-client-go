@@ -37,6 +37,8 @@ type CatalogInstance struct {
 	ServiceTypes []string `json:"service_types,omitempty"`
 	VolumesEnabled *bool `json:"volumes_enabled,omitempty"`
 	LightSleepEnabled *bool `json:"light_sleep_enabled,omitempty"`
+	// The container runtimes allowed for this instance type, in preference order. Only populated when the runtime-choice feature is enabled, and only for instance types that narrow the region defaults.
+	ContainerRuntimes []string `json:"container_runtimes,omitempty"`
 }
 
 // NewCatalogInstance instantiates a new CatalogInstance object
@@ -664,6 +666,38 @@ func (o *CatalogInstance) SetLightSleepEnabled(v bool) {
 	o.LightSleepEnabled = &v
 }
 
+// GetContainerRuntimes returns the ContainerRuntimes field value if set, zero value otherwise.
+func (o *CatalogInstance) GetContainerRuntimes() []string {
+	if o == nil || isNil(o.ContainerRuntimes) {
+		var ret []string
+		return ret
+	}
+	return o.ContainerRuntimes
+}
+
+// GetContainerRuntimesOk returns a tuple with the ContainerRuntimes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CatalogInstance) GetContainerRuntimesOk() ([]string, bool) {
+	if o == nil || isNil(o.ContainerRuntimes) {
+    return nil, false
+	}
+	return o.ContainerRuntimes, true
+}
+
+// HasContainerRuntimes returns a boolean if a field has been set.
+func (o *CatalogInstance) HasContainerRuntimes() bool {
+	if o != nil && !isNil(o.ContainerRuntimes) {
+		return true
+	}
+
+	return false
+}
+
+// SetContainerRuntimes gets a reference to the given []string and assigns it to the ContainerRuntimes field.
+func (o *CatalogInstance) SetContainerRuntimes(v []string) {
+	o.ContainerRuntimes = v
+}
+
 func (o CatalogInstance) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if !isNil(o.Id) {
@@ -722,6 +756,9 @@ func (o CatalogInstance) MarshalJSON() ([]byte, error) {
 	}
 	if !isNil(o.LightSleepEnabled) {
 		toSerialize["light_sleep_enabled"] = o.LightSleepEnabled
+	}
+	if !isNil(o.ContainerRuntimes) {
+		toSerialize["container_runtimes"] = o.ContainerRuntimes
 	}
 	return json.Marshal(toSerialize)
 }
