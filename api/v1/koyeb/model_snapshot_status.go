@@ -26,6 +26,7 @@ const (
 	SNAPSHOTSTATUS_MIGRATING SnapshotStatus = "SNAPSHOT_STATUS_MIGRATING"
 	SNAPSHOTSTATUS_DELETING SnapshotStatus = "SNAPSHOT_STATUS_DELETING"
 	SNAPSHOTSTATUS_DELETED SnapshotStatus = "SNAPSHOT_STATUS_DELETED"
+	SNAPSHOTSTATUS_ERROR SnapshotStatus = "SNAPSHOT_STATUS_ERROR"
 )
 
 // All allowed values of SnapshotStatus enum
@@ -36,6 +37,7 @@ var AllowedSnapshotStatusEnumValues = []SnapshotStatus{
 	"SNAPSHOT_STATUS_MIGRATING",
 	"SNAPSHOT_STATUS_DELETING",
 	"SNAPSHOT_STATUS_DELETED",
+	"SNAPSHOT_STATUS_ERROR",
 }
 
 func (v *SnapshotStatus) UnmarshalJSON(src []byte) error {

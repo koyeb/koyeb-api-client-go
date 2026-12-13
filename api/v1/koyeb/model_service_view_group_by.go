@@ -12,104 +12,100 @@ package koyeb
 
 import (
 	"encoding/json"
+	"fmt"
 )
 
-// KtestTestAuthRequest struct for KtestTestAuthRequest
-type KtestTestAuthRequest struct {
-	Payload *string `json:"payload,omitempty"`
+// ServiceViewGroupBy the model 'ServiceViewGroupBy'
+type ServiceViewGroupBy string
+
+// List of ServiceViewGroup.By
+const (
+	SERVICEVIEWGROUPBY_NO_GROUP ServiceViewGroupBy = "NO_GROUP"
+	SERVICEVIEWGROUPBY_APP ServiceViewGroupBy = "APP"
+)
+
+// All allowed values of ServiceViewGroupBy enum
+var AllowedServiceViewGroupByEnumValues = []ServiceViewGroupBy{
+	"NO_GROUP",
+	"APP",
 }
 
-// NewKtestTestAuthRequest instantiates a new KtestTestAuthRequest object
-// This constructor will assign default values to properties that have it defined,
-// and makes sure properties required by API are set, but the set of arguments
-// will change when the set of required properties is changed
-func NewKtestTestAuthRequest() *KtestTestAuthRequest {
-	this := KtestTestAuthRequest{}
-	return &this
-}
-
-// NewKtestTestAuthRequestWithDefaults instantiates a new KtestTestAuthRequest object
-// This constructor will only assign default values to properties that have it defined,
-// but it doesn't guarantee that properties required by API are set
-func NewKtestTestAuthRequestWithDefaults() *KtestTestAuthRequest {
-	this := KtestTestAuthRequest{}
-	return &this
-}
-
-// GetPayload returns the Payload field value if set, zero value otherwise.
-func (o *KtestTestAuthRequest) GetPayload() string {
-	if o == nil || isNil(o.Payload) {
-		var ret string
-		return ret
+func (v *ServiceViewGroupBy) UnmarshalJSON(src []byte) error {
+	var value string
+	err := json.Unmarshal(src, &value)
+	if err != nil {
+		return err
 	}
-	return *o.Payload
-}
-
-// GetPayloadOk returns a tuple with the Payload field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *KtestTestAuthRequest) GetPayloadOk() (*string, bool) {
-	if o == nil || isNil(o.Payload) {
-    return nil, false
-	}
-	return o.Payload, true
-}
-
-// HasPayload returns a boolean if a field has been set.
-func (o *KtestTestAuthRequest) HasPayload() bool {
-	if o != nil && !isNil(o.Payload) {
-		return true
+	enumTypeValue := ServiceViewGroupBy(value)
+	for _, existing := range AllowedServiceViewGroupByEnumValues {
+		if existing == enumTypeValue {
+			*v = enumTypeValue
+			return nil
+		}
 	}
 
+	return fmt.Errorf("%+v is not a valid ServiceViewGroupBy", value)
+}
+
+// NewServiceViewGroupByFromValue returns a pointer to a valid ServiceViewGroupBy
+// for the value passed as argument, or an error if the value passed is not allowed by the enum
+func NewServiceViewGroupByFromValue(v string) (*ServiceViewGroupBy, error) {
+	ev := ServiceViewGroupBy(v)
+	if ev.IsValid() {
+		return &ev, nil
+	} else {
+		return nil, fmt.Errorf("invalid value '%v' for ServiceViewGroupBy: valid values are %v", v, AllowedServiceViewGroupByEnumValues)
+	}
+}
+
+// IsValid return true if the value is valid for the enum, false otherwise
+func (v ServiceViewGroupBy) IsValid() bool {
+	for _, existing := range AllowedServiceViewGroupByEnumValues {
+		if existing == v {
+			return true
+		}
+	}
 	return false
 }
 
-// SetPayload gets a reference to the given string and assigns it to the Payload field.
-func (o *KtestTestAuthRequest) SetPayload(v string) {
-	o.Payload = &v
+// Ptr returns reference to ServiceViewGroup.By value
+func (v ServiceViewGroupBy) Ptr() *ServiceViewGroupBy {
+	return &v
 }
 
-func (o KtestTestAuthRequest) MarshalJSON() ([]byte, error) {
-	toSerialize := map[string]interface{}{}
-	if !isNil(o.Payload) {
-		toSerialize["payload"] = o.Payload
-	}
-	return json.Marshal(toSerialize)
-}
-
-type NullableKtestTestAuthRequest struct {
-	value *KtestTestAuthRequest
+type NullableServiceViewGroupBy struct {
+	value *ServiceViewGroupBy
 	isSet bool
 }
 
-func (v NullableKtestTestAuthRequest) Get() *KtestTestAuthRequest {
+func (v NullableServiceViewGroupBy) Get() *ServiceViewGroupBy {
 	return v.value
 }
 
-func (v *NullableKtestTestAuthRequest) Set(val *KtestTestAuthRequest) {
+func (v *NullableServiceViewGroupBy) Set(val *ServiceViewGroupBy) {
 	v.value = val
 	v.isSet = true
 }
 
-func (v NullableKtestTestAuthRequest) IsSet() bool {
+func (v NullableServiceViewGroupBy) IsSet() bool {
 	return v.isSet
 }
 
-func (v *NullableKtestTestAuthRequest) Unset() {
+func (v *NullableServiceViewGroupBy) Unset() {
 	v.value = nil
 	v.isSet = false
 }
 
-func NewNullableKtestTestAuthRequest(val *KtestTestAuthRequest) *NullableKtestTestAuthRequest {
-	return &NullableKtestTestAuthRequest{value: val, isSet: true}
+func NewNullableServiceViewGroupBy(val *ServiceViewGroupBy) *NullableServiceViewGroupBy {
+	return &NullableServiceViewGroupBy{value: val, isSet: true}
 }
 
-func (v NullableKtestTestAuthRequest) MarshalJSON() ([]byte, error) {
+func (v NullableServiceViewGroupBy) MarshalJSON() ([]byte, error) {
 	return json.Marshal(v.value)
 }
 
-func (v *NullableKtestTestAuthRequest) UnmarshalJSON(src []byte) error {
+func (v *NullableServiceViewGroupBy) UnmarshalJSON(src []byte) error {
 	v.isSet = true
 	return json.Unmarshal(src, &v.value)
 }
-
 

@@ -27,6 +27,7 @@ Name | Type | Description | Notes
 **MaxProjects** | Pointer to **string** |  | [optional] 
 **InstanceSnapshots** | Pointer to [**InstanceSnapshotQuotas**](InstanceSnapshotQuotas.md) |  | [optional] 
 **PersistentVolumesDisabled** | Pointer to **bool** | When true, persistent volumes are disabled for the organization regardless of persistent_volumes_by_region. kaccount&#39;s ComputeQuotas omits persistent_volumes_by_region when this is set, so the flag must travel explicitly — otherwise consumers cannot distinguish \&quot;disabled\&quot; from \&quot;no custom quotas\&quot;. | [optional] 
+**MaxInstancesPerService** | Pointer to **int64** | Max instances of one service per region: caps scalings min and max and manual scaling. Zero means unset: consumers fall back to the plan default. | [optional] 
 
 ## Methods
 
@@ -621,6 +622,31 @@ SetPersistentVolumesDisabled sets PersistentVolumesDisabled field to given value
 `func (o *Quotas) HasPersistentVolumesDisabled() bool`
 
 HasPersistentVolumesDisabled returns a boolean if a field has been set.
+
+### GetMaxInstancesPerService
+
+`func (o *Quotas) GetMaxInstancesPerService() int64`
+
+GetMaxInstancesPerService returns the MaxInstancesPerService field if non-nil, zero value otherwise.
+
+### GetMaxInstancesPerServiceOk
+
+`func (o *Quotas) GetMaxInstancesPerServiceOk() (*int64, bool)`
+
+GetMaxInstancesPerServiceOk returns a tuple with the MaxInstancesPerService field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetMaxInstancesPerService
+
+`func (o *Quotas) SetMaxInstancesPerService(v int64)`
+
+SetMaxInstancesPerService sets MaxInstancesPerService field to given value.
+
+### HasMaxInstancesPerService
+
+`func (o *Quotas) HasMaxInstancesPerService() bool`
+
+HasMaxInstancesPerService returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

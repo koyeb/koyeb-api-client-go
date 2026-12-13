@@ -77,6 +77,8 @@ type APIClient struct {
 
 	DomainsApi DomainsApi
 
+	EndpointsApi EndpointsApi
+
 	InstanceSnapshotsApi InstanceSnapshotsApi
 
 	InstancesApi InstancesApi
@@ -88,6 +90,8 @@ type APIClient struct {
 	LogsApi LogsApi
 
 	MetricsApi MetricsApi
+
+	ModelCatalogApi ModelCatalogApi
 
 	OrganizationApi OrganizationApi
 
@@ -123,6 +127,8 @@ type APIClient struct {
 
 	ServicePoolsApi ServicePoolsApi
 
+	ServiceViewsApi ServiceViewsApi
+
 	ServicesApi ServicesApi
 
 	SessionsApi SessionsApi
@@ -134,8 +140,6 @@ type APIClient struct {
 	SubscriptionsApi SubscriptionsApi
 
 	SummaryApi SummaryApi
-
-	TestApi TestApi
 
 	UsagesApi UsagesApi
 
@@ -172,12 +176,14 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.DeploymentsApi = (*DeploymentsApiService)(&c.common)
 	c.DockerHelperApi = (*DockerHelperApiService)(&c.common)
 	c.DomainsApi = (*DomainsApiService)(&c.common)
+	c.EndpointsApi = (*EndpointsApiService)(&c.common)
 	c.InstanceSnapshotsApi = (*InstanceSnapshotsApiService)(&c.common)
 	c.InstancesApi = (*InstancesApiService)(&c.common)
 	c.IntercomApi = (*IntercomApiService)(&c.common)
 	c.InviteApi = (*InviteApiService)(&c.common)
 	c.LogsApi = (*LogsApiService)(&c.common)
 	c.MetricsApi = (*MetricsApiService)(&c.common)
+	c.ModelCatalogApi = (*ModelCatalogApiService)(&c.common)
 	c.OrganizationApi = (*OrganizationApiService)(&c.common)
 	c.OrganizationConfirmationsApi = (*OrganizationConfirmationsApiService)(&c.common)
 	c.OrganizationInvitationsApi = (*OrganizationInvitationsApiService)(&c.common)
@@ -195,13 +201,13 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.SearchApi = (*SearchApiService)(&c.common)
 	c.SecretsApi = (*SecretsApiService)(&c.common)
 	c.ServicePoolsApi = (*ServicePoolsApiService)(&c.common)
+	c.ServiceViewsApi = (*ServiceViewsApiService)(&c.common)
 	c.ServicesApi = (*ServicesApiService)(&c.common)
 	c.SessionsApi = (*SessionsApiService)(&c.common)
 	c.SnapshotsApi = (*SnapshotsApiService)(&c.common)
 	c.SsoApi = (*SsoApiService)(&c.common)
 	c.SubscriptionsApi = (*SubscriptionsApiService)(&c.common)
 	c.SummaryApi = (*SummaryApiService)(&c.common)
-	c.TestApi = (*TestApiService)(&c.common)
 	c.UsagesApi = (*UsagesApiService)(&c.common)
 	c.UsersApi = (*UsersApiService)(&c.common)
 

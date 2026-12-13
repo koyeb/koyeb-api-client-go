@@ -25,6 +25,8 @@ type RegionListItem struct {
 	VolumesEnabled *bool `json:"volumes_enabled,omitempty"`
 	// The scope of the region, continent, metropolitan area, etc.
 	Scope *string `json:"scope,omitempty"`
+	// The container runtimes available in this region, in catalog order (the first one is the region default). Only populated when the runtime-choice feature is enabled.
+	ContainerRuntimes []string `json:"container_runtimes,omitempty"`
 }
 
 // NewRegionListItem instantiates a new RegionListItem object
@@ -300,6 +302,38 @@ func (o *RegionListItem) SetScope(v string) {
 	o.Scope = &v
 }
 
+// GetContainerRuntimes returns the ContainerRuntimes field value if set, zero value otherwise.
+func (o *RegionListItem) GetContainerRuntimes() []string {
+	if o == nil || isNil(o.ContainerRuntimes) {
+		var ret []string
+		return ret
+	}
+	return o.ContainerRuntimes
+}
+
+// GetContainerRuntimesOk returns a tuple with the ContainerRuntimes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RegionListItem) GetContainerRuntimesOk() ([]string, bool) {
+	if o == nil || isNil(o.ContainerRuntimes) {
+    return nil, false
+	}
+	return o.ContainerRuntimes, true
+}
+
+// HasContainerRuntimes returns a boolean if a field has been set.
+func (o *RegionListItem) HasContainerRuntimes() bool {
+	if o != nil && !isNil(o.ContainerRuntimes) {
+		return true
+	}
+
+	return false
+}
+
+// SetContainerRuntimes gets a reference to the given []string and assigns it to the ContainerRuntimes field.
+func (o *RegionListItem) SetContainerRuntimes(v []string) {
+	o.ContainerRuntimes = v
+}
+
 func (o RegionListItem) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if !isNil(o.Id) {
@@ -325,6 +359,9 @@ func (o RegionListItem) MarshalJSON() ([]byte, error) {
 	}
 	if !isNil(o.Scope) {
 		toSerialize["scope"] = o.Scope
+	}
+	if !isNil(o.ContainerRuntimes) {
+		toSerialize["container_runtimes"] = o.ContainerRuntimes
 	}
 	return json.Marshal(toSerialize)
 }

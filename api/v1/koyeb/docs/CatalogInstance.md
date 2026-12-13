@@ -23,6 +23,7 @@ Name | Type | Description | Notes
 **ServiceTypes** | Pointer to **[]string** |  | [optional] 
 **VolumesEnabled** | Pointer to **bool** |  | [optional] 
 **LightSleepEnabled** | Pointer to **bool** |  | [optional] 
+**ContainerRuntimes** | Pointer to **[]string** | The container runtimes allowed for this instance type, in preference order. Only populated when the runtime-choice feature is enabled, and only for instance types that narrow the region defaults. | [optional] 
 
 ## Methods
 
@@ -517,6 +518,31 @@ SetLightSleepEnabled sets LightSleepEnabled field to given value.
 `func (o *CatalogInstance) HasLightSleepEnabled() bool`
 
 HasLightSleepEnabled returns a boolean if a field has been set.
+
+### GetContainerRuntimes
+
+`func (o *CatalogInstance) GetContainerRuntimes() []string`
+
+GetContainerRuntimes returns the ContainerRuntimes field if non-nil, zero value otherwise.
+
+### GetContainerRuntimesOk
+
+`func (o *CatalogInstance) GetContainerRuntimesOk() (*[]string, bool)`
+
+GetContainerRuntimesOk returns a tuple with the ContainerRuntimes field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetContainerRuntimes
+
+`func (o *CatalogInstance) SetContainerRuntimes(v []string)`
+
+SetContainerRuntimes sets ContainerRuntimes field to given value.
+
+### HasContainerRuntimes
+
+`func (o *CatalogInstance) HasContainerRuntimes() bool`
+
+HasContainerRuntimes returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
