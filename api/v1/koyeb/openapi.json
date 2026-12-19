@@ -122,132 +122,6 @@
         ]
       }
     },
-    "/v1/account/idenfy": {
-      "get": {
-        "summary": "Begin a session with iDenfy, emit an authToken",
-        "operationId": "GetIdenfyToken",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/GetIdenfyTokenReply"
-            }
-          },
-          "400": {
-            "description": "Validation error",
-            "schema": {
-              "$ref": "#/definitions/ErrorWithFields"
-            }
-          },
-          "401": {
-            "description": "Returned when the token is not valid.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "403": {
-            "description": "Returned when the user does not have permission to access the resource.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "404": {
-            "description": "Returned when the resource does not exist.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "500": {
-            "description": "Returned in case of server error.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "503": {
-            "description": "Service is unavailable.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/google.rpc.Status"
-            }
-          }
-        },
-        "tags": [
-          "Profile"
-        ]
-      },
-      "post": {
-        "summary": "ClearIdenfyVerificationResult marks the current result for idenfy as\nsuperseded",
-        "operationId": "ClearIdenfyVerificationResult",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/ClearIdenfyVerificationResultReply"
-            }
-          },
-          "400": {
-            "description": "Validation error",
-            "schema": {
-              "$ref": "#/definitions/ErrorWithFields"
-            }
-          },
-          "401": {
-            "description": "Returned when the token is not valid.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "403": {
-            "description": "Returned when the user does not have permission to access the resource.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "404": {
-            "description": "Returned when the resource does not exist.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "500": {
-            "description": "Returned in case of server error.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "503": {
-            "description": "Service is unavailable.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/google.rpc.Status"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/ClearIdenfyVerificationResultRequest"
-            }
-          }
-        ],
-        "tags": [
-          "Profile"
-        ]
-      }
-    },
     "/v1/account/invite": {
       "post": {
         "summary": "DEPRECATED: this has been replaced by WorkOS and will be dropped soon.",
@@ -9189,282 +9063,6 @@
         ]
       }
     },
-    "/v0/endpoints": {
-      "get": {
-        "summary": "List inference endpoints",
-        "operationId": "ListEndpoints",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/ListEndpointsReply"
-            }
-          },
-          "400": {
-            "description": "Validation error",
-            "schema": {
-              "$ref": "#/definitions/ErrorWithFields"
-            }
-          },
-          "401": {
-            "description": "Returned when the token is not valid.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "403": {
-            "description": "Returned when the user does not have permission to access the resource.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "404": {
-            "description": "Returned when the resource does not exist.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "500": {
-            "description": "Returned in case of server error.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "503": {
-            "description": "Service is unavailable.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/google.rpc.Status"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "limit",
-            "description": "(Optional) The number of items to return",
-            "in": "query",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "offset",
-            "description": "(Optional) The offset in the list of items to return",
-            "in": "query",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "tags": [
-          "Endpoints"
-        ]
-      },
-      "post": {
-        "summary": "Create an inference endpoint",
-        "operationId": "CreateEndpoint",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/CreateEndpointReply"
-            }
-          },
-          "400": {
-            "description": "Validation error",
-            "schema": {
-              "$ref": "#/definitions/ErrorWithFields"
-            }
-          },
-          "401": {
-            "description": "Returned when the token is not valid.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "403": {
-            "description": "Returned when the user does not have permission to access the resource.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "404": {
-            "description": "Returned when the resource does not exist.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "500": {
-            "description": "Returned in case of server error.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "503": {
-            "description": "Service is unavailable.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/google.rpc.Status"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "body",
-            "in": "body",
-            "required": true,
-            "schema": {
-              "$ref": "#/definitions/CreateEndpointRequest"
-            }
-          }
-        ],
-        "tags": [
-          "Endpoints"
-        ]
-      }
-    },
-    "/v0/endpoints/{id}": {
-      "get": {
-        "summary": "Get an inference endpoint",
-        "operationId": "GetEndpoint",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/GetEndpointReply"
-            }
-          },
-          "400": {
-            "description": "Validation error",
-            "schema": {
-              "$ref": "#/definitions/ErrorWithFields"
-            }
-          },
-          "401": {
-            "description": "Returned when the token is not valid.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "403": {
-            "description": "Returned when the user does not have permission to access the resource.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "404": {
-            "description": "Returned when the resource does not exist.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "500": {
-            "description": "Returned in case of server error.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "503": {
-            "description": "Service is unavailable.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/google.rpc.Status"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "description": "The id of the endpoint",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "tags": [
-          "Endpoints"
-        ]
-      },
-      "delete": {
-        "summary": "Delete an inference endpoint",
-        "operationId": "DeleteEndpoint",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/DeleteEndpointReply"
-            }
-          },
-          "400": {
-            "description": "Validation error",
-            "schema": {
-              "$ref": "#/definitions/ErrorWithFields"
-            }
-          },
-          "401": {
-            "description": "Returned when the token is not valid.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "403": {
-            "description": "Returned when the user does not have permission to access the resource.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "404": {
-            "description": "Returned when the resource does not exist.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "500": {
-            "description": "Returned in case of server error.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "503": {
-            "description": "Service is unavailable.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/google.rpc.Status"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "description": "The id of the endpoint",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "tags": [
-          "Endpoints"
-        ]
-      }
-    },
     "/v1/instance_snapshot_events": {
       "get": {
         "operationId": "ListInstanceSnapshotEvents",
@@ -10219,149 +9817,6 @@
         ],
         "tags": [
           "Instances"
-        ]
-      }
-    },
-    "/v0/model_catalog/models": {
-      "get": {
-        "summary": "List the models of the catalog (preview)",
-        "operationId": "ListModels",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/ListModelsReply"
-            }
-          },
-          "400": {
-            "description": "Validation error",
-            "schema": {
-              "$ref": "#/definitions/ErrorWithFields"
-            }
-          },
-          "401": {
-            "description": "Returned when the token is not valid.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "403": {
-            "description": "Returned when the user does not have permission to access the resource.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "404": {
-            "description": "Returned when the resource does not exist.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "500": {
-            "description": "Returned in case of server error.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "503": {
-            "description": "Service is unavailable.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/google.rpc.Status"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "limit",
-            "description": "(Optional) The number of items to return",
-            "in": "query",
-            "required": false,
-            "type": "string"
-          },
-          {
-            "name": "offset",
-            "description": "(Optional) The offset in the list of item to return",
-            "in": "query",
-            "required": false,
-            "type": "string"
-          }
-        ],
-        "tags": [
-          "ModelCatalog"
-        ]
-      }
-    },
-    "/v0/model_catalog/models/{id}": {
-      "get": {
-        "summary": "Get a model of the catalog (preview)",
-        "operationId": "GetModel",
-        "responses": {
-          "200": {
-            "description": "A successful response.",
-            "schema": {
-              "$ref": "#/definitions/GetModelReply"
-            }
-          },
-          "400": {
-            "description": "Validation error",
-            "schema": {
-              "$ref": "#/definitions/ErrorWithFields"
-            }
-          },
-          "401": {
-            "description": "Returned when the token is not valid.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "403": {
-            "description": "Returned when the user does not have permission to access the resource.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "404": {
-            "description": "Returned when the resource does not exist.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "500": {
-            "description": "Returned in case of server error.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "503": {
-            "description": "Service is unavailable.",
-            "schema": {
-              "$ref": "#/definitions/Error"
-            }
-          },
-          "default": {
-            "description": "An unexpected error response.",
-            "schema": {
-              "$ref": "#/definitions/google.rpc.Status"
-            }
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "description": "The id of the model",
-            "in": "path",
-            "required": true,
-            "type": "string"
-          }
-        ],
-        "tags": [
-          "ModelCatalog"
         ]
       }
     },
@@ -12910,8 +12365,7 @@
                 "WEB",
                 "WORKER",
                 "DATABASE",
-                "SANDBOX",
-                "INFERENCE"
+                "SANDBOX"
               ]
             },
             "collectionFormat": "multi"
@@ -13941,8 +13395,7 @@
                 "WEB",
                 "WORKER",
                 "DATABASE",
-                "SANDBOX",
-                "INFERENCE"
+                "SANDBOX"
               ]
             },
             "collectionFormat": "multi"
@@ -15333,20 +14786,6 @@
     "CannyAuthRequest": {
       "type": "object"
     },
-    "ClearIdenfyVerificationResultReply": {
-      "type": "object"
-    },
-    "ClearIdenfyVerificationResultRequest": {
-      "type": "object",
-      "properties": {
-        "user_id": {
-          "type": "string"
-        },
-        "organization_id": {
-          "type": "string"
-        }
-      }
-    },
     "CreateAccessTokenReply": {
       "type": "object",
       "properties": {
@@ -15500,14 +14939,6 @@
         "total_repositories": {
           "type": "integer",
           "format": "int64"
-        }
-      }
-    },
-    "GetIdenfyTokenReply": {
-      "type": "object",
-      "properties": {
-        "auth_token": {
-          "type": "string"
         }
       }
     },
@@ -19127,6 +18558,10 @@
         "service_account_id": {
           "type": "string",
           "description": "(Optional) The Albe service account ID to associate with the service.\nImmutable after creation."
+        },
+        "provisioning_only_service_account": {
+          "type": "boolean",
+          "description": "(Optional) When true, the service account token is mounted only in the\ninit container that fetches secrets at startup; the app and build\ncontainers don't get it. Requires service_account_id. Can't be changed\nafter creation."
         }
       }
     },
@@ -19228,13 +18663,6 @@
           "type": "string",
           "description": "Container runtime of the workload: \"runc\", \"kata\" or \"gvisor\". Empty means the region default runtime. \"runc\" is the cluster default runtime."
         },
-        "image_volumes": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/DeploymentImageVolume"
-          },
-          "description": "Read-only OCI image volumes. Set only when the model catalog renders an INFERENCE deployment; the public API refuses them."
-        },
         "docker": {
           "$ref": "#/definitions/DockerSource"
         },
@@ -19246,9 +18674,6 @@
         },
         "archive": {
           "$ref": "#/definitions/ArchiveSource"
-        },
-        "model": {
-          "$ref": "#/definitions/ModelSource"
         }
       }
     },
@@ -19259,8 +18684,7 @@
         "WEB",
         "WORKER",
         "DATABASE",
-        "SANDBOX",
-        "INFERENCE"
+        "SANDBOX"
       ],
       "default": "INVALID"
     },
@@ -19317,20 +18741,6 @@
           "$ref": "#/definitions/GRPCHealthCheck"
         }
       }
-    },
-    "DeploymentImageVolume": {
-      "type": "object",
-      "properties": {
-        "image": {
-          "type": "string",
-          "title": "the OCI reference of the image"
-        },
-        "path": {
-          "type": "string",
-          "title": "the path where the image is mounted to"
-        }
-      },
-      "description": "An OCI image mounted read-only in the container, through a Kubernetes image volume."
     },
     "DeploymentInstanceType": {
       "type": "object",
@@ -19799,23 +19209,6 @@
       "default": "MESH_SCOPE_UNSPECIFIED",
       "description": "MeshScope selects which set of services can communicate over the mesh.\nOnly meaningful when the mesh is on (i.e. DeploymentMesh is ENABLED, or\nAUTO and the service is eligible). UNSPECIFIED defers to the\norganization-level default (workspace-scoped since KOYEB-6062, legacy\norganizations opted back to organization scope via\nuse_organization_level_mesh).\n\n - MESH_SCOPE_ORGANIZATION: Private communication between services in the same organization\n(mesh label k-<orgId>).\n - MESH_SCOPE_WORKSPACE: Private communication between services in the same workspace/project\n(mesh label pr_<projectId>).\n - MESH_SCOPE_APP: Private communication between services in the same app\n(mesh label app_<appId>).\n - MESH_SCOPE_CUSTOM: Private communication between services in the same workspace that\nshare the same NetworkPolicy.mesh.name. Server-computed label is\nscoped by workspace, so the same custom name in different workspaces\nnever collides."
     },
-    "ModelSource": {
-      "type": "object",
-      "properties": {
-        "model": {
-          "type": "string",
-          "title": "The slug of the catalog model, e.g. qwen3-0.6b"
-        },
-        "version": {
-          "type": "string",
-          "title": "Set by the platform: the flavor version the service runs, the flavor's\ndefault at create, then pinned. Leave it empty, or send back the pinned\nvalue; an empty version on update moves to the current default"
-        },
-        "flavor": {
-          "type": "string",
-          "title": "The name of the model flavor, e.g. q4-apple"
-        }
-      }
-    },
     "NeonPostgresDatabase": {
       "type": "object",
       "properties": {
@@ -19974,6 +19367,10 @@
         "service_account_id": {
           "type": "string",
           "title": "(Optional) The Albe service account ID associated with this service"
+        },
+        "provisioning_only_service_account": {
+          "type": "boolean",
+          "description": "When true, the service account token is mounted only in the init\ncontainer that fetches secrets at startup; the app and build containers\ndon't get it. Can't be changed after creation."
         }
       }
     },
@@ -19999,8 +19396,7 @@
         "WEB",
         "WORKER",
         "DATABASE",
-        "SANDBOX",
-        "INFERENCE"
+        "SANDBOX"
       ],
       "default": "INVALID_TYPE"
     },
@@ -21013,147 +20409,6 @@
         }
       }
     },
-    "CreateEndpointReply": {
-      "type": "object",
-      "properties": {
-        "endpoint": {
-          "$ref": "#/definitions/Endpoint"
-        }
-      }
-    },
-    "CreateEndpointRequest": {
-      "type": "object",
-      "properties": {
-        "model": {
-          "type": "string",
-          "title": "Model slug from the model catalog"
-        },
-        "flavor": {
-          "type": "string",
-          "title": "(Optional) Flavor name; auto-picked when the model has a single available flavor"
-        },
-        "replicas": {
-          "type": "integer",
-          "format": "int64",
-          "title": "(Optional) Number of replicas; defaults to 1"
-        },
-        "env": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/EndpointEnv"
-          },
-          "title": "(Optional) Environment variables passed to the inference container"
-        }
-      }
-    },
-    "DeleteEndpointReply": {
-      "type": "object"
-    },
-    "Endpoint": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string"
-        },
-        "name": {
-          "type": "string"
-        },
-        "model": {
-          "type": "string"
-        },
-        "flavor": {
-          "type": "string"
-        },
-        "region": {
-          "type": "string"
-        },
-        "replicas": {
-          "type": "integer",
-          "format": "int64"
-        },
-        "status": {
-          "$ref": "#/definitions/Endpoint.Status"
-        },
-        "messages": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "url": {
-          "type": "string"
-        },
-        "created_at": {
-          "type": "string",
-          "format": "date-time"
-        }
-      }
-    },
-    "Endpoint.Status": {
-      "type": "string",
-      "enum": [
-        "STARTING",
-        "HEALTHY",
-        "DEGRADED",
-        "UNHEALTHY",
-        "DELETING",
-        "DELETED"
-      ],
-      "default": "STARTING"
-    },
-    "EndpointEnv": {
-      "type": "object",
-      "properties": {
-        "key": {
-          "type": "string"
-        },
-        "value": {
-          "type": "string"
-        },
-        "secret": {
-          "type": "string",
-          "title": "Name of a secret of the workspace"
-        }
-      }
-    },
-    "GetEndpointReply": {
-      "type": "object",
-      "properties": {
-        "endpoint": {
-          "$ref": "#/definitions/Endpoint"
-        }
-      }
-    },
-    "ListEndpointsReply": {
-      "type": "object",
-      "properties": {
-        "endpoints": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/Endpoint"
-          }
-        },
-        "limit": {
-          "type": "integer",
-          "format": "int64",
-          "title": "The limit in the request"
-        },
-        "offset": {
-          "type": "integer",
-          "format": "int64",
-          "title": "The offset in the request"
-        },
-        "count": {
-          "type": "integer",
-          "format": "int64",
-          "title": "The total number of items"
-        },
-        "has_next": {
-          "type": "boolean",
-          "title": "If there is more items after in the collection"
-        }
-      }
-    },
     "CreateInstanceSnapshotReply": {
       "type": "object",
       "properties": {
@@ -21509,98 +20764,6 @@
           "title": "The order in the request"
         }
       }
-    },
-    "GetModelReply": {
-      "type": "object",
-      "properties": {
-        "model": {
-          "$ref": "#/definitions/ModelCatalogModel"
-        }
-      }
-    },
-    "ListModelsReply": {
-      "type": "object",
-      "properties": {
-        "models": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/ModelCatalogModel"
-          },
-          "title": "The models that have at least one available flavor"
-        },
-        "limit": {
-          "type": "integer",
-          "format": "int64",
-          "title": "The limit in the request"
-        },
-        "offset": {
-          "type": "integer",
-          "format": "int64",
-          "title": "The offset in the request"
-        },
-        "has_next": {
-          "type": "boolean",
-          "title": "If there is more items after in the collection"
-        }
-      }
-    },
-    "ModelCatalogFlavor": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "title": "The identifier of the flavor"
-        },
-        "name": {
-          "type": "string",
-          "title": "The name of the flavor, unique within its model"
-        },
-        "instance_type": {
-          "type": "string",
-          "title": "The instance type the flavor runs on"
-        },
-        "quantization": {
-          "type": "string",
-          "title": "The quantization of the weights, e.g. fp8"
-        },
-        "profile": {
-          "type": "string",
-          "title": "The optional profile of the flavor, e.g. low_latency"
-        }
-      },
-      "description": "A flavor is a way to run a model: an instance type, a quantization and an\noptional profile."
-    },
-    "ModelCatalogModel": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "title": "The identifier of the model"
-        },
-        "slug": {
-          "type": "string",
-          "title": "The unique slug of the model, e.g. mistral-small-3.2"
-        },
-        "display_name": {
-          "type": "string",
-          "title": "The human readable name of the model"
-        },
-        "capabilities": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "title": "The capabilities of the model, e.g. chat, vision, tools"
-        },
-        "flavors": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/ModelCatalogFlavor"
-          },
-          "title": "The flavors the model is available in"
-        }
-      },
-      "description": "A model of the catalog, with the flavors it can be deployed with."
     },
     "CreatePersistentVolumeReply": {
       "type": "object",
@@ -22399,13 +21562,6 @@
           "type": "string",
           "description": "Container runtime resolved at fan-out: the workload value, or the region default runtime when the workload leaves it empty. Empty only on regional deployments created before the field existed."
         },
-        "image_volumes": {
-          "type": "array",
-          "items": {
-            "$ref": "#/definitions/DeploymentImageVolume"
-          },
-          "description": "Read-only OCI image volumes, copied from the rendered deployment definition."
-        },
         "docker": {
           "$ref": "#/definitions/DockerSource"
         },
@@ -22424,8 +21580,7 @@
         "WEB",
         "WORKER",
         "_",
-        "SANDBOX",
-        "INFERENCE"
+        "SANDBOX"
       ],
       "default": "INVALID",
       "title": "- _: We match with DeploymentDefinition.Type, so we skip 3 which is DATABASE"
@@ -23217,6 +22372,10 @@
         "service_account_id": {
           "type": "string",
           "title": "(Optional) The Albe service account ID associated with this service"
+        },
+        "provisioning_only_service_account": {
+          "type": "boolean",
+          "description": "When true, the service account token is mounted only in the init\ncontainer that fetches secrets at startup; the app and build containers\ndon't get it. Can't be changed after creation."
         }
       }
     },
@@ -23622,7 +22781,7 @@
         },
         "reference": {
           "type": "string",
-          "title": "The docker image, the git repository or the model id"
+          "title": "The docker image or the git repository"
         }
       }
     },
@@ -23633,8 +22792,7 @@
         "DOCKER",
         "GIT",
         "ARCHIVE",
-        "DATABASE",
-        "MODEL"
+        "DATABASE"
       ],
       "default": "UNKNOWN"
     },

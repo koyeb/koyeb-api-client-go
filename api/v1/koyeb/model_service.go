@@ -39,6 +39,8 @@ type Service struct {
 	State *ServiceState `json:"state,omitempty"`
 	LifeCycle *ServiceLifeCycle `json:"life_cycle,omitempty"`
 	ServiceAccountId *string `json:"service_account_id,omitempty"`
+	// When true, the service account token is mounted only in the init container that fetches secrets at startup; the app and build containers don't get it. Can't be changed after creation.
+	ProvisioningOnlyServiceAccount *bool `json:"provisioning_only_service_account,omitempty"`
 }
 
 // NewService instantiates a new Service object
@@ -770,6 +772,38 @@ func (o *Service) SetServiceAccountId(v string) {
 	o.ServiceAccountId = &v
 }
 
+// GetProvisioningOnlyServiceAccount returns the ProvisioningOnlyServiceAccount field value if set, zero value otherwise.
+func (o *Service) GetProvisioningOnlyServiceAccount() bool {
+	if o == nil || isNil(o.ProvisioningOnlyServiceAccount) {
+		var ret bool
+		return ret
+	}
+	return *o.ProvisioningOnlyServiceAccount
+}
+
+// GetProvisioningOnlyServiceAccountOk returns a tuple with the ProvisioningOnlyServiceAccount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Service) GetProvisioningOnlyServiceAccountOk() (*bool, bool) {
+	if o == nil || isNil(o.ProvisioningOnlyServiceAccount) {
+    return nil, false
+	}
+	return o.ProvisioningOnlyServiceAccount, true
+}
+
+// HasProvisioningOnlyServiceAccount returns a boolean if a field has been set.
+func (o *Service) HasProvisioningOnlyServiceAccount() bool {
+	if o != nil && !isNil(o.ProvisioningOnlyServiceAccount) {
+		return true
+	}
+
+	return false
+}
+
+// SetProvisioningOnlyServiceAccount gets a reference to the given bool and assigns it to the ProvisioningOnlyServiceAccount field.
+func (o *Service) SetProvisioningOnlyServiceAccount(v bool) {
+	o.ProvisioningOnlyServiceAccount = &v
+}
+
 func (o Service) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if !isNil(o.Id) {
@@ -837,6 +871,9 @@ func (o Service) MarshalJSON() ([]byte, error) {
 	}
 	if !isNil(o.ServiceAccountId) {
 		toSerialize["service_account_id"] = o.ServiceAccountId
+	}
+	if !isNil(o.ProvisioningOnlyServiceAccount) {
+		toSerialize["provisioning_only_service_account"] = o.ProvisioningOnlyServiceAccount
 	}
 	return json.Marshal(toSerialize)
 }
