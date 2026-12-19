@@ -25,7 +25,6 @@ const (
 	SERVICETYPE_WORKER ServiceType = "WORKER"
 	SERVICETYPE_DATABASE ServiceType = "DATABASE"
 	SERVICETYPE_SANDBOX ServiceType = "SANDBOX"
-	SERVICETYPE_INFERENCE ServiceType = "INFERENCE"
 )
 
 // All allowed values of ServiceType enum
@@ -35,7 +34,6 @@ var AllowedServiceTypeEnumValues = []ServiceType{
 	"WORKER",
 	"DATABASE",
 	"SANDBOX",
-	"INFERENCE",
 }
 
 func (v *ServiceType) UnmarshalJSON(src []byte) error {

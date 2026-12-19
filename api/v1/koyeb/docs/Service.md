@@ -26,6 +26,7 @@ Name | Type | Description | Notes
 **State** | Pointer to [**ServiceState**](ServiceState.md) |  | [optional] 
 **LifeCycle** | Pointer to [**ServiceLifeCycle**](ServiceLifeCycle.md) |  | [optional] 
 **ServiceAccountId** | Pointer to **string** |  | [optional] 
+**ProvisioningOnlyServiceAccount** | Pointer to **bool** | When true, the service account token is mounted only in the init container that fetches secrets at startup; the app and build containers don&#39;t get it. Can&#39;t be changed after creation. | [optional] 
 
 ## Methods
 
@@ -595,6 +596,31 @@ SetServiceAccountId sets ServiceAccountId field to given value.
 `func (o *Service) HasServiceAccountId() bool`
 
 HasServiceAccountId returns a boolean if a field has been set.
+
+### GetProvisioningOnlyServiceAccount
+
+`func (o *Service) GetProvisioningOnlyServiceAccount() bool`
+
+GetProvisioningOnlyServiceAccount returns the ProvisioningOnlyServiceAccount field if non-nil, zero value otherwise.
+
+### GetProvisioningOnlyServiceAccountOk
+
+`func (o *Service) GetProvisioningOnlyServiceAccountOk() (*bool, bool)`
+
+GetProvisioningOnlyServiceAccountOk returns a tuple with the ProvisioningOnlyServiceAccount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProvisioningOnlyServiceAccount
+
+`func (o *Service) SetProvisioningOnlyServiceAccount(v bool)`
+
+SetProvisioningOnlyServiceAccount sets ProvisioningOnlyServiceAccount field to given value.
+
+### HasProvisioningOnlyServiceAccount
+
+`func (o *Service) HasProvisioningOnlyServiceAccount() bool`
+
+HasProvisioningOnlyServiceAccount returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
