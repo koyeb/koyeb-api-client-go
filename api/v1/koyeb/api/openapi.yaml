@@ -257,126 +257,6 @@ paths:
           description: An unexpected error response.
       tags:
       - activity
-  /v1/account/idenfy:
-    get:
-      operationId: GetIdenfyToken
-      responses:
-        "200":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/GetIdenfyTokenReply'
-          description: A successful response.
-        "400":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/ErrorWithFields'
-          description: Validation error
-        "401":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the token is not valid.
-        "403":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the user does not have permission to access the
-            resource.
-        "404":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the resource does not exist.
-        "500":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned in case of server error.
-        "503":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Service is unavailable.
-        default:
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/google.rpc.Status'
-          description: An unexpected error response.
-      summary: "Begin a session with iDenfy, emit an authToken"
-      tags:
-      - Profile
-    post:
-      operationId: ClearIdenfyVerificationResult
-      requestBody:
-        content:
-          '*/*':
-            schema:
-              $ref: '#/components/schemas/ClearIdenfyVerificationResultRequest'
-        required: true
-      responses:
-        "200":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/ClearIdenfyVerificationResultReply'
-          description: A successful response.
-        "400":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/ErrorWithFields'
-          description: Validation error
-        "401":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the token is not valid.
-        "403":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the user does not have permission to access the
-            resource.
-        "404":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the resource does not exist.
-        "500":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned in case of server error.
-        "503":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Service is unavailable.
-        default:
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/google.rpc.Status'
-          description: An unexpected error response.
-      summary: |-
-        ClearIdenfyVerificationResult marks the current result for idenfy as
-        superseded
-      tags:
-      - Profile
-      x-codegen-request-body-name: body
   /v1/account/invite:
     post:
       operationId: CreateInvite
@@ -8538,260 +8418,6 @@ paths:
       summary: Refresh Domain Status
       tags:
       - Domains
-  /v0/endpoints:
-    get:
-      operationId: ListEndpoints
-      parameters:
-      - description: (Optional) The number of items to return
-        in: query
-        name: limit
-        schema:
-          type: string
-      - description: (Optional) The offset in the list of items to return
-        in: query
-        name: offset
-        schema:
-          type: string
-      responses:
-        "200":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/ListEndpointsReply'
-          description: A successful response.
-        "400":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/ErrorWithFields'
-          description: Validation error
-        "401":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the token is not valid.
-        "403":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the user does not have permission to access the
-            resource.
-        "404":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the resource does not exist.
-        "500":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned in case of server error.
-        "503":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Service is unavailable.
-        default:
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/google.rpc.Status'
-          description: An unexpected error response.
-      summary: List inference endpoints
-      tags:
-      - Endpoints
-    post:
-      operationId: CreateEndpoint
-      requestBody:
-        content:
-          '*/*':
-            schema:
-              $ref: '#/components/schemas/CreateEndpointRequest'
-        required: true
-      responses:
-        "200":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/CreateEndpointReply'
-          description: A successful response.
-        "400":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/ErrorWithFields'
-          description: Validation error
-        "401":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the token is not valid.
-        "403":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the user does not have permission to access the
-            resource.
-        "404":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the resource does not exist.
-        "500":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned in case of server error.
-        "503":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Service is unavailable.
-        default:
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/google.rpc.Status'
-          description: An unexpected error response.
-      summary: Create an inference endpoint
-      tags:
-      - Endpoints
-      x-codegen-request-body-name: body
-  /v0/endpoints/{id}:
-    delete:
-      operationId: DeleteEndpoint
-      parameters:
-      - description: The id of the endpoint
-        in: path
-        name: id
-        required: true
-        schema:
-          type: string
-      responses:
-        "200":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/DeleteEndpointReply'
-          description: A successful response.
-        "400":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/ErrorWithFields'
-          description: Validation error
-        "401":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the token is not valid.
-        "403":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the user does not have permission to access the
-            resource.
-        "404":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the resource does not exist.
-        "500":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned in case of server error.
-        "503":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Service is unavailable.
-        default:
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/google.rpc.Status'
-          description: An unexpected error response.
-      summary: Delete an inference endpoint
-      tags:
-      - Endpoints
-    get:
-      operationId: GetEndpoint
-      parameters:
-      - description: The id of the endpoint
-        in: path
-        name: id
-        required: true
-        schema:
-          type: string
-      responses:
-        "200":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/GetEndpointReply'
-          description: A successful response.
-        "400":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/ErrorWithFields'
-          description: Validation error
-        "401":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the token is not valid.
-        "403":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the user does not have permission to access the
-            resource.
-        "404":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the resource does not exist.
-        "500":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned in case of server error.
-        "503":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Service is unavailable.
-        default:
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/google.rpc.Status'
-          description: An unexpected error response.
-      summary: Get an inference endpoint
-      tags:
-      - Endpoints
   /v1/instance_snapshot_events:
     get:
       operationId: ListInstanceSnapshotEvents
@@ -9456,136 +9082,6 @@ paths:
       summary: Get Instance
       tags:
       - Instances
-  /v0/model_catalog/models:
-    get:
-      operationId: ListModels
-      parameters:
-      - description: (Optional) The number of items to return
-        in: query
-        name: limit
-        schema:
-          type: string
-      - description: (Optional) The offset in the list of item to return
-        in: query
-        name: offset
-        schema:
-          type: string
-      responses:
-        "200":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/ListModelsReply'
-          description: A successful response.
-        "400":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/ErrorWithFields'
-          description: Validation error
-        "401":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the token is not valid.
-        "403":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the user does not have permission to access the
-            resource.
-        "404":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the resource does not exist.
-        "500":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned in case of server error.
-        "503":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Service is unavailable.
-        default:
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/google.rpc.Status'
-          description: An unexpected error response.
-      summary: List the models of the catalog (preview)
-      tags:
-      - ModelCatalog
-  /v0/model_catalog/models/{id}:
-    get:
-      operationId: GetModel
-      parameters:
-      - description: The id of the model
-        in: path
-        name: id
-        required: true
-        schema:
-          type: string
-      responses:
-        "200":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/GetModelReply'
-          description: A successful response.
-        "400":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/ErrorWithFields'
-          description: Validation error
-        "401":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the token is not valid.
-        "403":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the user does not have permission to access the
-            resource.
-        "404":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned when the resource does not exist.
-        "500":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Returned in case of server error.
-        "503":
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/Error'
-          description: Service is unavailable.
-        default:
-          content:
-            '*/*':
-              schema:
-                $ref: '#/components/schemas/google.rpc.Status'
-          description: An unexpected error response.
-      summary: Get a model of the catalog (preview)
-      tags:
-      - ModelCatalog
   /v1/volume_events:
     get:
       operationId: ListPersistentVolumeEvents
@@ -11763,7 +11259,6 @@ paths:
             - WORKER
             - DATABASE
             - SANDBOX
-            - INFERENCE
             type: string
           type: array
         style: form
@@ -12714,7 +12209,6 @@ paths:
             - WORKER
             - DATABASE
             - SANDBOX
-            - INFERENCE
             type: string
           type: array
         style: form
@@ -14112,18 +13606,6 @@ components:
       type: object
     CannyAuthRequest:
       type: object
-    ClearIdenfyVerificationResultReply:
-      type: object
-    ClearIdenfyVerificationResultRequest:
-      example:
-        user_id: user_id
-        organization_id: organization_id
-      properties:
-        user_id:
-          type: string
-        organization_id:
-          type: string
-      type: object
     CreateAccessTokenReply:
       example:
         token: token
@@ -14396,13 +13878,6 @@ components:
         total_repositories:
           format: int64
           type: integer
-      type: object
-    GetIdenfyTokenReply:
-      example:
-        auth_token: auth_token
-      properties:
-        auth_token:
-          type: string
       type: object
     GetOAuthOptionsReply:
       description: A list of providers which you can use for single sign-on.
@@ -19725,6 +19200,7 @@ components:
           last_provisioned_deployment_id: last_provisioned_deployment_id
           service_account_id: service_account_id
           succeeded_at: 2000-01-23T04:56:07.000+00:00
+          provisioning_only_service_account: true
           paused_at: 2000-01-23T04:56:07.000+00:00
           updated_at: 2000-01-23T04:56:07.000+00:00
           project_id: project_id
@@ -19771,6 +19247,7 @@ components:
           last_provisioned_deployment_id: last_provisioned_deployment_id
           service_account_id: service_account_id
           succeeded_at: 2000-01-23T04:56:07.000+00:00
+          provisioning_only_service_account: true
           paused_at: 2000-01-23T04:56:07.000+00:00
           updated_at: 2000-01-23T04:56:07.000+00:00
           project_id: project_id
@@ -19856,11 +19333,6 @@ components:
             regions:
             - regions
             - regions
-            image_volumes:
-            - image: image
-              path: path
-            - image: image
-              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -20120,15 +19592,12 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
-            model:
-              flavor: flavor
-              model: model
-              version: version
             strategy:
               type: null
             mesh: null
           app_id: app_id
           service_account_id: service_account_id
+          provisioning_only_service_account: true
         - life_cycle:
             delete_after_create: 6
             delete_after_sleep: 0
@@ -20147,11 +19616,6 @@ components:
             regions:
             - regions
             - regions
-            image_volumes:
-            - image: image
-              path: path
-            - image: image
-              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -20411,15 +19875,12 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
-            model:
-              flavor: flavor
-              model: model
-              version: version
             strategy:
               type: null
             mesh: null
           app_id: app_id
           service_account_id: service_account_id
+          provisioning_only_service_account: true
       properties:
         app:
           $ref: '#/components/schemas/CreateApp'
@@ -20448,11 +19909,6 @@ components:
           regions:
           - regions
           - regions
-          image_volumes:
-          - image: image
-            path: path
-          - image: image
-            path: path
           kill_timeout_secs: 6
           volumes:
           - path: path
@@ -20712,15 +20168,12 @@ components:
               allow_list:
               - cidr: cidr
               - cidr: cidr
-          model:
-            flavor: flavor
-            model: model
-            version: version
           strategy:
             type: null
           mesh: null
         app_id: app_id
         service_account_id: service_account_id
+        provisioning_only_service_account: true
       properties:
         app_id:
           type: string
@@ -20741,6 +20194,13 @@ components:
             (Optional) The Albe service account ID to associate with the service.
             Immutable after creation.
           type: string
+        provisioning_only_service_account:
+          description: |-
+            (Optional) When true, the service account token is mounted only in the
+            init container that fetches secrets at startup; the app and build
+            containers don't get it. Requires service_account_id. Can't be changed
+            after creation.
+          type: boolean
       type: object
     DatabaseSource:
       example:
@@ -20776,11 +20236,6 @@ components:
         regions:
         - regions
         - regions
-        image_volumes:
-        - image: image
-          path: path
-        - image: image
-          path: path
         kill_timeout_secs: 6
         volumes:
         - path: path
@@ -21040,10 +20495,6 @@ components:
             allow_list:
             - cidr: cidr
             - cidr: cidr
-        model:
-          flavor: flavor
-          model: model
-          version: version
         strategy:
           type: null
         mesh: null
@@ -21110,12 +20561,6 @@ components:
             gvisor\". Empty means the region default runtime. \"runc\" is the cluster\
             \ default runtime."
           type: string
-        image_volumes:
-          description: Read-only OCI image volumes. Set only when the model catalog
-            renders an INFERENCE deployment; the public API refuses them.
-          items:
-            $ref: '#/components/schemas/DeploymentImageVolume'
-          type: array
         docker:
           $ref: '#/components/schemas/DockerSource'
         git:
@@ -21124,8 +20569,6 @@ components:
           $ref: '#/components/schemas/DatabaseSource'
         archive:
           $ref: '#/components/schemas/ArchiveSource'
-        model:
-          $ref: '#/components/schemas/ModelSource'
       type: object
     DeploymentDefinition.Type:
       default: INVALID
@@ -21135,7 +20578,6 @@ components:
       - WORKER
       - DATABASE
       - SANDBOX
-      - INFERENCE
       type: string
     DeploymentEnv:
       example:
@@ -21204,20 +20646,6 @@ components:
           $ref: '#/components/schemas/HTTPHealthCheck'
         grpc:
           $ref: '#/components/schemas/GRPCHealthCheck'
-      type: object
-    DeploymentImageVolume:
-      description: "An OCI image mounted read-only in the container, through a Kubernetes\
-        \ image volume."
-      example:
-        image: image
-        path: path
-      properties:
-        image:
-          title: the OCI reference of the image
-          type: string
-        path:
-          title: the path where the image is mounted to
-          type: string
       type: object
     DeploymentInstanceType:
       example:
@@ -21781,25 +21209,6 @@ components:
       - MESH_SCOPE_APP
       - MESH_SCOPE_CUSTOM
       type: string
-    ModelSource:
-      example:
-        flavor: flavor
-        model: model
-        version: version
-      properties:
-        model:
-          title: "The slug of the catalog model, e.g. qwen3-0.6b"
-          type: string
-        version:
-          title: |-
-            Set by the platform: the flavor version the service runs, the flavor's
-            default at create, then pinned. Leave it empty, or send back the pinned
-            value; an empty version on update moves to the current default
-          type: string
-        flavor:
-          title: "The name of the model flavor, e.g. q4-apple"
-          type: string
-      type: object
     NeonPostgresDatabase:
       example:
         databases:
@@ -21896,6 +21305,7 @@ components:
         last_provisioned_deployment_id: last_provisioned_deployment_id
         service_account_id: service_account_id
         succeeded_at: 2000-01-23T04:56:07.000+00:00
+        provisioning_only_service_account: true
         paused_at: 2000-01-23T04:56:07.000+00:00
         updated_at: 2000-01-23T04:56:07.000+00:00
         project_id: project_id
@@ -21988,6 +21398,12 @@ components:
         service_account_id:
           title: (Optional) The Albe service account ID associated with this service
           type: string
+        provisioning_only_service_account:
+          description: |-
+            When true, the service account token is mounted only in the init
+            container that fetches secrets at startup; the app and build containers
+            don't get it. Can't be changed after creation.
+          type: boolean
       type: object
     Service.Status:
       default: STARTING
@@ -22010,7 +21426,6 @@ components:
       - WORKER
       - DATABASE
       - SANDBOX
-      - INFERENCE
       type: string
     ServiceLifeCycle:
       example:
@@ -22098,7 +21513,6 @@ components:
           sandbox:
             public_url: public_url
             routing_key: routing_key
-            internal_url: internal_url
           proxy_ports:
           - protocol: null
             port: 6
@@ -22150,11 +21564,6 @@ components:
           regions:
           - regions
           - regions
-          image_volumes:
-          - image: image
-            path: path
-          - image: image
-            path: path
           kill_timeout_secs: 6
           volumes:
           - path: path
@@ -22414,10 +21823,6 @@ components:
               allow_list:
               - cidr: cidr
               - cidr: cidr
-          model:
-            flavor: flavor
-            model: model
-            version: version
           strategy:
             type: null
           mesh: null
@@ -22744,7 +22149,6 @@ components:
           sandbox:
             public_url: public_url
             routing_key: routing_key
-            internal_url: internal_url
           proxy_ports:
           - protocol: null
             port: 6
@@ -22929,11 +22333,6 @@ components:
           regions:
           - regions
           - regions
-          image_volumes:
-          - image: image
-            path: path
-          - image: image
-            path: path
           kill_timeout_secs: 6
           volumes:
           - path: path
@@ -23193,10 +22592,6 @@ components:
               allow_list:
               - cidr: cidr
               - cidr: cidr
-          model:
-            flavor: flavor
-            model: model
-            version: version
           strategy:
             type: null
           mesh: null
@@ -23303,7 +22698,6 @@ components:
         sandbox:
           public_url: public_url
           routing_key: routing_key
-          internal_url: internal_url
         proxy_ports:
         - protocol: null
           port: 6
@@ -23802,7 +23196,6 @@ components:
             sandbox:
               public_url: public_url
               routing_key: routing_key
-              internal_url: internal_url
             proxy_ports:
             - protocol: null
               port: 6
@@ -23854,11 +23247,6 @@ components:
             regions:
             - regions
             - regions
-            image_volumes:
-            - image: image
-              path: path
-            - image: image
-              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -24118,10 +23506,6 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
-            model:
-              flavor: flavor
-              model: model
-              version: version
             strategy:
               type: null
             mesh: null
@@ -24628,7 +24012,6 @@ components:
             sandbox:
               public_url: public_url
               routing_key: routing_key
-              internal_url: internal_url
             proxy_ports:
             - protocol: null
               port: 6
@@ -24813,11 +24196,6 @@ components:
             regions:
             - regions
             - regions
-            image_volumes:
-            - image: image
-              path: path
-            - image: image
-              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -25077,10 +24455,6 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
-            model:
-              flavor: flavor
-              model: model
-              version: version
             strategy:
               type: null
             mesh: null
@@ -25124,7 +24498,6 @@ components:
             sandbox:
               public_url: public_url
               routing_key: routing_key
-              internal_url: internal_url
             proxy_ports:
             - protocol: null
               port: 6
@@ -25309,11 +24682,6 @@ components:
             regions:
             - regions
             - regions
-            image_volumes:
-            - image: image
-              path: path
-            - image: image
-              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -25573,10 +24941,6 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
-            model:
-              flavor: flavor
-              model: model
-              version: version
             strategy:
               type: null
             mesh: null
@@ -25646,15 +25010,10 @@ components:
       example:
         public_url: public_url
         routing_key: routing_key
-        internal_url: internal_url
       properties:
         public_url:
           type: string
         routing_key:
-          type: string
-        internal_url:
-          title: "In-cluster url of the sandbox gateway, for clients running in the\
-            \ same k8s cluster"
           type: string
       type: object
     TriggerDeploymentMetadata:
@@ -25950,192 +25309,6 @@ components:
       properties:
         domain:
           $ref: '#/components/schemas/Domain'
-      type: object
-    CreateEndpointReply:
-      example:
-        endpoint:
-          flavor: flavor
-          replicas: 0
-          name: name
-          messages:
-          - messages
-          - messages
-          created_at: 2000-01-23T04:56:07.000+00:00
-          model: model
-          id: id
-          region: region
-          url: url
-          status: null
-      properties:
-        endpoint:
-          $ref: '#/components/schemas/Endpoint'
-      type: object
-    CreateEndpointRequest:
-      example:
-        flavor: flavor
-        replicas: 0
-        model: model
-        env:
-        - secret: secret
-          value: value
-          key: key
-        - secret: secret
-          value: value
-          key: key
-      properties:
-        model:
-          title: Model slug from the model catalog
-          type: string
-        flavor:
-          title: (Optional) Flavor name; auto-picked when the model has a single available
-            flavor
-          type: string
-        replicas:
-          format: int64
-          title: (Optional) Number of replicas; defaults to 1
-          type: integer
-        env:
-          items:
-            $ref: '#/components/schemas/EndpointEnv'
-          title: (Optional) Environment variables passed to the inference container
-          type: array
-      type: object
-    DeleteEndpointReply:
-      type: object
-    Endpoint:
-      example:
-        flavor: flavor
-        replicas: 0
-        name: name
-        messages:
-        - messages
-        - messages
-        created_at: 2000-01-23T04:56:07.000+00:00
-        model: model
-        id: id
-        region: region
-        url: url
-        status: null
-      properties:
-        id:
-          type: string
-        name:
-          type: string
-        model:
-          type: string
-        flavor:
-          type: string
-        region:
-          type: string
-        replicas:
-          format: int64
-          type: integer
-        status:
-          $ref: '#/components/schemas/Endpoint.Status'
-        messages:
-          items:
-            type: string
-          type: array
-        url:
-          type: string
-        created_at:
-          format: date-time
-          type: string
-      type: object
-    Endpoint.Status:
-      default: STARTING
-      enum:
-      - STARTING
-      - HEALTHY
-      - DEGRADED
-      - UNHEALTHY
-      - DELETING
-      - DELETED
-      type: string
-    EndpointEnv:
-      example:
-        secret: secret
-        value: value
-        key: key
-      properties:
-        key:
-          type: string
-        value:
-          type: string
-        secret:
-          title: Name of a secret of the workspace
-          type: string
-      type: object
-    GetEndpointReply:
-      example:
-        endpoint:
-          flavor: flavor
-          replicas: 0
-          name: name
-          messages:
-          - messages
-          - messages
-          created_at: 2000-01-23T04:56:07.000+00:00
-          model: model
-          id: id
-          region: region
-          url: url
-          status: null
-      properties:
-        endpoint:
-          $ref: '#/components/schemas/Endpoint'
-      type: object
-    ListEndpointsReply:
-      example:
-        endpoints:
-        - flavor: flavor
-          replicas: 0
-          name: name
-          messages:
-          - messages
-          - messages
-          created_at: 2000-01-23T04:56:07.000+00:00
-          model: model
-          id: id
-          region: region
-          url: url
-          status: null
-        - flavor: flavor
-          replicas: 0
-          name: name
-          messages:
-          - messages
-          - messages
-          created_at: 2000-01-23T04:56:07.000+00:00
-          model: model
-          id: id
-          region: region
-          url: url
-          status: null
-        offset: 1
-        limit: 6
-        count: 5
-        has_next: true
-      properties:
-        endpoints:
-          items:
-            $ref: '#/components/schemas/Endpoint'
-          type: array
-        limit:
-          format: int64
-          title: The limit in the request
-          type: integer
-        offset:
-          format: int64
-          title: The offset in the request
-          type: integer
-        count:
-          format: int64
-          title: The total number of items
-          type: integer
-        has_next:
-          title: If there is more items after in the collection
-          type: boolean
       type: object
     CreateInstanceSnapshotReply:
       example:
@@ -26651,156 +25824,6 @@ components:
         order:
           title: The order in the request
           type: string
-      type: object
-    GetModelReply:
-      example:
-        model:
-          flavors:
-          - profile: profile
-            name: name
-            id: id
-            instance_type: instance_type
-            quantization: quantization
-          - profile: profile
-            name: name
-            id: id
-            instance_type: instance_type
-            quantization: quantization
-          capabilities:
-          - capabilities
-          - capabilities
-          id: id
-          display_name: display_name
-          slug: slug
-      properties:
-        model:
-          $ref: '#/components/schemas/ModelCatalogModel'
-      type: object
-    ListModelsReply:
-      example:
-        models:
-        - flavors:
-          - profile: profile
-            name: name
-            id: id
-            instance_type: instance_type
-            quantization: quantization
-          - profile: profile
-            name: name
-            id: id
-            instance_type: instance_type
-            quantization: quantization
-          capabilities:
-          - capabilities
-          - capabilities
-          id: id
-          display_name: display_name
-          slug: slug
-        - flavors:
-          - profile: profile
-            name: name
-            id: id
-            instance_type: instance_type
-            quantization: quantization
-          - profile: profile
-            name: name
-            id: id
-            instance_type: instance_type
-            quantization: quantization
-          capabilities:
-          - capabilities
-          - capabilities
-          id: id
-          display_name: display_name
-          slug: slug
-        offset: 6
-        limit: 0
-        has_next: true
-      properties:
-        models:
-          items:
-            $ref: '#/components/schemas/ModelCatalogModel'
-          title: The models that have at least one available flavor
-          type: array
-        limit:
-          format: int64
-          title: The limit in the request
-          type: integer
-        offset:
-          format: int64
-          title: The offset in the request
-          type: integer
-        has_next:
-          title: If there is more items after in the collection
-          type: boolean
-      type: object
-    ModelCatalogFlavor:
-      description: |-
-        A flavor is a way to run a model: an instance type, a quantization and an
-        optional profile.
-      example:
-        profile: profile
-        name: name
-        id: id
-        instance_type: instance_type
-        quantization: quantization
-      properties:
-        id:
-          title: The identifier of the flavor
-          type: string
-        name:
-          title: "The name of the flavor, unique within its model"
-          type: string
-        instance_type:
-          title: The instance type the flavor runs on
-          type: string
-        quantization:
-          title: "The quantization of the weights, e.g. fp8"
-          type: string
-        profile:
-          title: "The optional profile of the flavor, e.g. low_latency"
-          type: string
-      type: object
-    ModelCatalogModel:
-      description: "A model of the catalog, with the flavors it can be deployed with."
-      example:
-        flavors:
-        - profile: profile
-          name: name
-          id: id
-          instance_type: instance_type
-          quantization: quantization
-        - profile: profile
-          name: name
-          id: id
-          instance_type: instance_type
-          quantization: quantization
-        capabilities:
-        - capabilities
-        - capabilities
-        id: id
-        display_name: display_name
-        slug: slug
-      properties:
-        id:
-          title: The identifier of the model
-          type: string
-        slug:
-          title: "The unique slug of the model, e.g. mistral-small-3.2"
-          type: string
-        display_name:
-          title: The human readable name of the model
-          type: string
-        capabilities:
-          items:
-            type: string
-          title: "The capabilities of the model, e.g. chat, vision, tools"
-          type: array
-        flavors:
-          items:
-            $ref: '#/components/schemas/ModelCatalogFlavor'
-          title: The flavors the model is available in
-          type: array
       type: object
     CreatePersistentVolumeReply:
       example:
@@ -27522,11 +26545,6 @@ components:
                   deep_sleep_value: 1
                   light_sleep_value: 1
                   value: 7
-            image_volumes:
-            - image: image
-              path: path
-            - image: image
-              path: path
             kill_timeout_secs: 2
             volumes:
             - path: path
@@ -27922,11 +26940,6 @@ components:
                   deep_sleep_value: 1
                   light_sleep_value: 1
                   value: 7
-            image_volumes:
-            - image: image
-              path: path
-            - image: image
-              path: path
             kill_timeout_secs: 2
             volumes:
             - path: path
@@ -28131,11 +27144,6 @@ components:
                   deep_sleep_value: 1
                   light_sleep_value: 1
                   value: 7
-            image_volumes:
-            - image: image
-              path: path
-            - image: image
-              path: path
             kill_timeout_secs: 2
             volumes:
             - path: path
@@ -28387,11 +27395,6 @@ components:
                 deep_sleep_value: 1
                 light_sleep_value: 1
                 value: 7
-          image_volumes:
-          - image: image
-            path: path
-          - image: image
-            path: path
           kill_timeout_secs: 2
           volumes:
           - path: path
@@ -28825,11 +27828,6 @@ components:
               deep_sleep_value: 1
               light_sleep_value: 1
               value: 7
-        image_volumes:
-        - image: image
-          path: path
-        - image: image
-          path: path
         kill_timeout_secs: 2
         volumes:
         - path: path
@@ -29043,12 +28041,6 @@ components:
             \ or the region default runtime when the workload leaves it empty. Empty\
             \ only on regional deployments created before the field existed."
           type: string
-        image_volumes:
-          description: "Read-only OCI image volumes, copied from the rendered deployment\
-            \ definition."
-          items:
-            $ref: '#/components/schemas/DeploymentImageVolume'
-          type: array
         docker:
           $ref: '#/components/schemas/DockerSource'
         git:
@@ -29064,7 +28056,6 @@ components:
       - WORKER
       - _
       - SANDBOX
-      - INFERENCE
       title: "- _: We match with DeploymentDefinition.Type, so we skip 3 which is\
         \ DATABASE"
       type: string
@@ -29138,11 +28129,6 @@ components:
                 deep_sleep_value: 1
                 light_sleep_value: 1
                 value: 7
-          image_volumes:
-          - image: image
-            path: path
-          - image: image
-            path: path
           kill_timeout_secs: 2
           volumes:
           - path: path
@@ -29891,11 +28877,6 @@ components:
           regions:
           - regions
           - regions
-          image_volumes:
-          - image: image
-            path: path
-          - image: image
-            path: path
           kill_timeout_secs: 6
           volumes:
           - path: path
@@ -30155,10 +29136,6 @@ components:
               allow_list:
               - cidr: cidr
               - cidr: cidr
-          model:
-            flavor: flavor
-            model: model
-            version: version
           strategy:
             type: null
           mesh: null
@@ -30198,11 +29175,6 @@ components:
             regions:
             - regions
             - regions
-            image_volumes:
-            - image: image
-              path: path
-            - image: image
-              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -30462,10 +29434,6 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
-            model:
-              flavor: flavor
-              model: model
-              version: version
             strategy:
               type: null
             mesh: null
@@ -30504,11 +29472,6 @@ components:
             regions:
             - regions
             - regions
-            image_volumes:
-            - image: image
-              path: path
-            - image: image
-              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -30768,10 +29731,6 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
-            model:
-              flavor: flavor
-              model: model
-              version: version
             strategy:
               type: null
             mesh: null
@@ -30808,11 +29767,6 @@ components:
             regions:
             - regions
             - regions
-            image_volumes:
-            - image: image
-              path: path
-            - image: image
-              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -31072,10 +30026,6 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
-            model:
-              flavor: flavor
-              model: model
-              version: version
             strategy:
               type: null
             mesh: null
@@ -31105,11 +30055,6 @@ components:
             regions:
             - regions
             - regions
-            image_volumes:
-            - image: image
-              path: path
-            - image: image
-              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -31369,10 +30314,6 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
-            model:
-              flavor: flavor
-              model: model
-              version: version
             strategy:
               type: null
             mesh: null
@@ -31425,11 +30366,6 @@ components:
           regions:
           - regions
           - regions
-          image_volumes:
-          - image: image
-            path: path
-          - image: image
-            path: path
           kill_timeout_secs: 6
           volumes:
           - path: path
@@ -31689,10 +30625,6 @@ components:
               allow_list:
               - cidr: cidr
               - cidr: cidr
-          model:
-            flavor: flavor
-            model: model
-            version: version
           strategy:
             type: null
           mesh: null
@@ -31756,11 +30688,6 @@ components:
           regions:
           - regions
           - regions
-          image_volumes:
-          - image: image
-            path: path
-          - image: image
-            path: path
           kill_timeout_secs: 6
           volumes:
           - path: path
@@ -32020,10 +30947,6 @@ components:
               allow_list:
               - cidr: cidr
               - cidr: cidr
-          model:
-            flavor: flavor
-            model: model
-            version: version
           strategy:
             type: null
           mesh: null
@@ -32061,11 +30984,6 @@ components:
             regions:
             - regions
             - regions
-            image_volumes:
-            - image: image
-              path: path
-            - image: image
-              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -32325,10 +31243,6 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
-            model:
-              flavor: flavor
-              model: model
-              version: version
             strategy:
               type: null
             mesh: null
@@ -32381,11 +31295,6 @@ components:
           regions:
           - regions
           - regions
-          image_volumes:
-          - image: image
-            path: path
-          - image: image
-            path: path
           kill_timeout_secs: 6
           volumes:
           - path: path
@@ -32645,10 +31554,6 @@ components:
               allow_list:
               - cidr: cidr
               - cidr: cidr
-          model:
-            flavor: flavor
-            model: model
-            version: version
           strategy:
             type: null
           mesh: null
@@ -32669,6 +31574,7 @@ components:
           last_provisioned_deployment_id: last_provisioned_deployment_id
           service_account_id: service_account_id
           succeeded_at: 2000-01-23T04:56:07.000+00:00
+          provisioning_only_service_account: true
           paused_at: 2000-01-23T04:56:07.000+00:00
           updated_at: 2000-01-23T04:56:07.000+00:00
           project_id: project_id
@@ -32727,6 +31633,7 @@ components:
           last_provisioned_deployment_id: last_provisioned_deployment_id
           service_account_id: service_account_id
           succeeded_at: 2000-01-23T04:56:07.000+00:00
+          provisioning_only_service_account: true
           paused_at: 2000-01-23T04:56:07.000+00:00
           updated_at: 2000-01-23T04:56:07.000+00:00
           project_id: project_id
@@ -32841,6 +31748,7 @@ components:
           type: null
           version: version
           service_account_id: service_account_id
+          provisioning_only_service_account: true
           updated_at: 2000-01-23T04:56:07.000+00:00
           project_id: project_id
           organization_id: organization_id
@@ -32881,6 +31789,7 @@ components:
           type: null
           version: version
           service_account_id: service_account_id
+          provisioning_only_service_account: true
           updated_at: 2000-01-23T04:56:07.000+00:00
           project_id: project_id
           organization_id: organization_id
@@ -32970,7 +31879,6 @@ components:
             sandbox:
               public_url: public_url
               routing_key: routing_key
-              internal_url: internal_url
             proxy_ports:
             - protocol: null
               port: 6
@@ -33022,11 +31930,6 @@ components:
             regions:
             - regions
             - regions
-            image_volumes:
-            - image: image
-              path: path
-            - image: image
-              path: path
             kill_timeout_secs: 6
             volumes:
             - path: path
@@ -33286,10 +32189,6 @@ components:
                 allow_list:
                 - cidr: cidr
                 - cidr: cidr
-            model:
-              flavor: flavor
-              model: model
-              version: version
             strategy:
               type: null
             mesh: null
@@ -33509,6 +32408,7 @@ components:
         type: null
         version: version
         service_account_id: service_account_id
+        provisioning_only_service_account: true
         updated_at: 2000-01-23T04:56:07.000+00:00
         project_id: project_id
         organization_id: organization_id
@@ -33582,6 +32482,12 @@ components:
         service_account_id:
           title: (Optional) The Albe service account ID associated with this service
           type: string
+        provisioning_only_service_account:
+          description: |-
+            When true, the service account token is mounted only in the init
+            container that fetches secrets at startup; the app and build containers
+            don't get it. Can't be changed after creation.
+          type: boolean
       type: object
     UpdateService:
       example:
@@ -33603,7 +32509,6 @@ components:
           sandbox:
             public_url: public_url
             routing_key: routing_key
-            internal_url: internal_url
           proxy_ports:
           - protocol: null
             port: 6
@@ -33650,11 +32555,6 @@ components:
           regions:
           - regions
           - regions
-          image_volumes:
-          - image: image
-            path: path
-          - image: image
-            path: path
           kill_timeout_secs: 6
           volumes:
           - path: path
@@ -33914,10 +32814,6 @@ components:
               allow_list:
               - cidr: cidr
               - cidr: cidr
-          model:
-            flavor: flavor
-            model: model
-            version: version
           strategy:
             type: null
           mesh: null
@@ -33956,6 +32852,7 @@ components:
           last_provisioned_deployment_id: last_provisioned_deployment_id
           service_account_id: service_account_id
           succeeded_at: 2000-01-23T04:56:07.000+00:00
+          provisioning_only_service_account: true
           paused_at: 2000-01-23T04:56:07.000+00:00
           updated_at: 2000-01-23T04:56:07.000+00:00
           project_id: project_id
@@ -34443,7 +33340,7 @@ components:
         type:
           $ref: '#/components/schemas/ServiceViewSource.Type'
         reference:
-          title: "The docker image, the git repository or the model id"
+          title: The docker image or the git repository
           type: string
       type: object
     ServiceViewSource.Type:
@@ -34454,7 +33351,6 @@ components:
       - GIT
       - ARCHIVE
       - DATABASE
-      - MODEL
       type: string
     CreateSnapshotReply:
       example:

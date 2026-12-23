@@ -22,7 +22,6 @@ Name | Type | Description | Notes
 **NetworkPolicy** | Pointer to [**NetworkPolicy**](NetworkPolicy.md) |  | [optional] 
 **KillTimeoutSecs** | Pointer to **int64** |  | [optional] 
 **ContainerRuntime** | Pointer to **string** | Container runtime resolved at fan-out: the workload value, or the region default runtime when the workload leaves it empty. Empty only on regional deployments created before the field existed. | [optional] 
-**ImageVolumes** | Pointer to [**[]DeploymentImageVolume**](DeploymentImageVolume.md) | Read-only OCI image volumes, copied from the rendered deployment definition. | [optional] 
 **Docker** | Pointer to [**DockerSource**](DockerSource.md) |  | [optional] 
 **Git** | Pointer to [**GitSource**](GitSource.md) |  | [optional] 
 **Archive** | Pointer to [**ArchiveSource**](ArchiveSource.md) |  | [optional] 
@@ -495,31 +494,6 @@ SetContainerRuntime sets ContainerRuntime field to given value.
 `func (o *RegionalDeploymentDefinition) HasContainerRuntime() bool`
 
 HasContainerRuntime returns a boolean if a field has been set.
-
-### GetImageVolumes
-
-`func (o *RegionalDeploymentDefinition) GetImageVolumes() []DeploymentImageVolume`
-
-GetImageVolumes returns the ImageVolumes field if non-nil, zero value otherwise.
-
-### GetImageVolumesOk
-
-`func (o *RegionalDeploymentDefinition) GetImageVolumesOk() (*[]DeploymentImageVolume, bool)`
-
-GetImageVolumesOk returns a tuple with the ImageVolumes field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetImageVolumes
-
-`func (o *RegionalDeploymentDefinition) SetImageVolumes(v []DeploymentImageVolume)`
-
-SetImageVolumes sets ImageVolumes field to given value.
-
-### HasImageVolumes
-
-`func (o *RegionalDeploymentDefinition) HasImageVolumes() bool`
-
-HasImageVolumes returns a boolean if a field has been set.
 
 ### GetDocker
 

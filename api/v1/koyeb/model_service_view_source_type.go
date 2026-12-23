@@ -25,7 +25,6 @@ const (
 	SERVICEVIEWSOURCETYPE_GIT ServiceViewSourceType = "GIT"
 	SERVICEVIEWSOURCETYPE_ARCHIVE ServiceViewSourceType = "ARCHIVE"
 	SERVICEVIEWSOURCETYPE_DATABASE ServiceViewSourceType = "DATABASE"
-	SERVICEVIEWSOURCETYPE_MODEL ServiceViewSourceType = "MODEL"
 )
 
 // All allowed values of ServiceViewSourceType enum
@@ -35,7 +34,6 @@ var AllowedServiceViewSourceTypeEnumValues = []ServiceViewSourceType{
 	"GIT",
 	"ARCHIVE",
 	"DATABASE",
-	"MODEL",
 }
 
 func (v *ServiceViewSourceType) UnmarshalJSON(src []byte) error {
