@@ -5,11 +5,9 @@ All URIs are relative to *https://app.koyeb.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**AcceptOrganizationInvitation**](ProfileApi.md#AcceptOrganizationInvitation) | **Post** /v1/account/organization_invitations/{id}/accept | Accept Organization Invitation DEPRECATED: this has been replaced by WorkOS and will be dropped soon.
-[**ClearIdenfyVerificationResult**](ProfileApi.md#ClearIdenfyVerificationResult) | **Post** /v1/account/idenfy | ClearIdenfyVerificationResult marks the current result for idenfy as superseded
 [**DeclineOrganizationInvitation**](ProfileApi.md#DeclineOrganizationInvitation) | **Post** /v1/account/organization_invitations/{id}/decline | Decline Organization Invitation DEPRECATED: this has been replaced by WorkOS and will be dropped soon.
 [**GetCurrentOrganization**](ProfileApi.md#GetCurrentOrganization) | **Get** /v1/account/organization | Get Current Organization
 [**GetCurrentUser**](ProfileApi.md#GetCurrentUser) | **Get** /v1/account/profile | Get Current User
-[**GetIdenfyToken**](ProfileApi.md#GetIdenfyToken) | **Get** /v1/account/idenfy | Begin a session with iDenfy, emit an authToken
 [**GetOAuthOptions**](ProfileApi.md#GetOAuthOptions) | **Get** /v1/account/oauth | Get OAuth Providers
 [**GetUserOrganizationInvitation**](ProfileApi.md#GetUserOrganizationInvitation) | **Get** /v1/account/organization_invitations/{id} | Get User Organization Invitation DEPRECATED: this has been replaced by WorkOS and will be dropped soon.
 [**GetUserSettings**](ProfileApi.md#GetUserSettings) | **Get** /v1/account/settings | 
@@ -85,70 +83,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**AcceptOrganizationInvitationReply**](AcceptOrganizationInvitationReply.md)
-
-### Authorization
-
-[Bearer](../README.md#Bearer)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## ClearIdenfyVerificationResult
-
-> map[string]interface{} ClearIdenfyVerificationResult(ctx).Body(body).Execute()
-
-ClearIdenfyVerificationResult marks the current result for idenfy as superseded
-
-### Example
-
-```go
-package main
-
-import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "./openapi"
-)
-
-func main() {
-    body := *openapiclient.NewClearIdenfyVerificationResultRequest() // ClearIdenfyVerificationResultRequest | 
-
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ProfileApi.ClearIdenfyVerificationResult(context.Background()).Body(body).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ProfileApi.ClearIdenfyVerificationResult``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `ClearIdenfyVerificationResult`: map[string]interface{}
-    fmt.Fprintf(os.Stdout, "Response from `ProfileApi.ClearIdenfyVerificationResult`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiClearIdenfyVerificationResultRequest struct via the builder pattern
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **body** | [**ClearIdenfyVerificationResultRequest**](ClearIdenfyVerificationResultRequest.md) |  | 
-
-### Return type
-
-**map[string]interface{}**
 
 ### Authorization
 
@@ -342,65 +276,6 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**UserReply**](UserReply.md)
-
-### Authorization
-
-[Bearer](../README.md#Bearer)
-
-### HTTP request headers
-
-- **Content-Type**: Not defined
-- **Accept**: */*
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints)
-[[Back to Model list]](../README.md#documentation-for-models)
-[[Back to README]](../README.md)
-
-
-## GetIdenfyToken
-
-> GetIdenfyTokenReply GetIdenfyToken(ctx).Execute()
-
-Begin a session with iDenfy, emit an authToken
-
-### Example
-
-```go
-package main
-
-import (
-    "context"
-    "fmt"
-    "os"
-    openapiclient "./openapi"
-)
-
-func main() {
-
-    configuration := openapiclient.NewConfiguration()
-    apiClient := openapiclient.NewAPIClient(configuration)
-    resp, r, err := apiClient.ProfileApi.GetIdenfyToken(context.Background()).Execute()
-    if err != nil {
-        fmt.Fprintf(os.Stderr, "Error when calling `ProfileApi.GetIdenfyToken``: %v\n", err)
-        fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
-    }
-    // response from `GetIdenfyToken`: GetIdenfyTokenReply
-    fmt.Fprintf(os.Stdout, "Response from `ProfileApi.GetIdenfyToken`: %v\n", resp)
-}
-```
-
-### Path Parameters
-
-This endpoint does not need any parameter.
-
-### Other Parameters
-
-Other parameters are passed through a pointer to a apiGetIdenfyTokenRequest struct via the builder pattern
-
-
-### Return type
-
-[**GetIdenfyTokenReply**](GetIdenfyTokenReply.md)
 
 ### Authorization
 

@@ -309,10 +309,6 @@ Class | Method | HTTP request | Description
 *DomainsApi* | [**ListDomains**](docs/DomainsApi.md#listdomains) | **Get** /v1/domains | List Domains
 *DomainsApi* | [**RefreshDomainStatus**](docs/DomainsApi.md#refreshdomainstatus) | **Post** /v1/domains/{id}/refresh | Refresh Domain Status
 *DomainsApi* | [**UpdateDomain**](docs/DomainsApi.md#updatedomain) | **Patch** /v1/domains/{id} | Update Domain
-*EndpointsApi* | [**CreateEndpoint**](docs/EndpointsApi.md#createendpoint) | **Post** /v0/endpoints | Create an inference endpoint
-*EndpointsApi* | [**DeleteEndpoint**](docs/EndpointsApi.md#deleteendpoint) | **Delete** /v0/endpoints/{id} | Delete an inference endpoint
-*EndpointsApi* | [**GetEndpoint**](docs/EndpointsApi.md#getendpoint) | **Get** /v0/endpoints/{id} | Get an inference endpoint
-*EndpointsApi* | [**ListEndpoints**](docs/EndpointsApi.md#listendpoints) | **Get** /v0/endpoints | List inference endpoints
 *InstanceSnapshotsApi* | [**CreateInstanceSnapshot**](docs/InstanceSnapshotsApi.md#createinstancesnapshot) | **Post** /v1/instance_snapshots | 
 *InstanceSnapshotsApi* | [**DeleteInstanceSnapshot**](docs/InstanceSnapshotsApi.md#deleteinstancesnapshot) | **Delete** /v1/instance_snapshots/{id} | 
 *InstanceSnapshotsApi* | [**GetInstanceSnapshot**](docs/InstanceSnapshotsApi.md#getinstancesnapshot) | **Get** /v1/instance_snapshots/{id} | 
@@ -327,8 +323,6 @@ Class | Method | HTTP request | Description
 *LogsApi* | [**QueryLogs**](docs/LogsApi.md#querylogs) | **Get** /v1/streams/logs/query | Query logs
 *LogsApi* | [**TailLogs**](docs/LogsApi.md#taillogs) | **Get** /v1/streams/logs/tail | Tails logs
 *MetricsApi* | [**GetMetrics**](docs/MetricsApi.md#getmetrics) | **Get** /v1/streams/metrics | Get Metrics
-*ModelCatalogApi* | [**GetModel**](docs/ModelCatalogApi.md#getmodel) | **Get** /v0/model_catalog/models/{id} | Get a model of the catalog (preview)
-*ModelCatalogApi* | [**ListModels**](docs/ModelCatalogApi.md#listmodels) | **Get** /v0/model_catalog/models | List the models of the catalog (preview)
 *OrganizationApi* | [**CreateAccessToken**](docs/OrganizationApi.md#createaccesstoken) | **Post** /v1/organizations/{id}/access_token | CreateAccessToken
 *OrganizationApi* | [**CreateBudget**](docs/OrganizationApi.md#createbudget) | **Post** /v1/organizations/{organization_id}/budget | Create Budget
 *OrganizationApi* | [**CreateOrganization**](docs/OrganizationApi.md#createorganization) | **Post** /v1/organizations | Create Organization
@@ -373,11 +367,9 @@ Class | Method | HTTP request | Description
 *PoolClaimsApi* | [**GetClaim**](docs/PoolClaimsApi.md#getclaim) | **Get** /v1/claims/{claim_id} | Get a claim
 *PoolClaimsApi* | [**ListClaim**](docs/PoolClaimsApi.md#listclaim) | **Get** /v1/service_pools/{pool_id}/claims | List claims of a service pool
 *ProfileApi* | [**AcceptOrganizationInvitation**](docs/ProfileApi.md#acceptorganizationinvitation) | **Post** /v1/account/organization_invitations/{id}/accept | Accept Organization Invitation DEPRECATED: this has been replaced by WorkOS and will be dropped soon.
-*ProfileApi* | [**ClearIdenfyVerificationResult**](docs/ProfileApi.md#clearidenfyverificationresult) | **Post** /v1/account/idenfy | ClearIdenfyVerificationResult marks the current result for idenfy as superseded
 *ProfileApi* | [**DeclineOrganizationInvitation**](docs/ProfileApi.md#declineorganizationinvitation) | **Post** /v1/account/organization_invitations/{id}/decline | Decline Organization Invitation DEPRECATED: this has been replaced by WorkOS and will be dropped soon.
 *ProfileApi* | [**GetCurrentOrganization**](docs/ProfileApi.md#getcurrentorganization) | **Get** /v1/account/organization | Get Current Organization
 *ProfileApi* | [**GetCurrentUser**](docs/ProfileApi.md#getcurrentuser) | **Get** /v1/account/profile | Get Current User
-*ProfileApi* | [**GetIdenfyToken**](docs/ProfileApi.md#getidenfytoken) | **Get** /v1/account/idenfy | Begin a session with iDenfy, emit an authToken
 *ProfileApi* | [**GetOAuthOptions**](docs/ProfileApi.md#getoauthoptions) | **Get** /v1/account/oauth | Get OAuth Providers
 *ProfileApi* | [**GetUserOrganizationInvitation**](docs/ProfileApi.md#getuserorganizationinvitation) | **Get** /v1/account/organization_invitations/{id} | Get User Organization Invitation DEPRECATED: this has been replaced by WorkOS and will be dropped soon.
 *ProfileApi* | [**GetUserSettings**](docs/ProfileApi.md#getusersettings) | **Get** /v1/account/settings | 
@@ -492,7 +484,6 @@ Class | Method | HTTP request | Description
  - [CatalogInstanceListItem](docs/CatalogInstanceListItem.md)
  - [CatalogUsage](docs/CatalogUsage.md)
  - [CheckCouponReply](docs/CheckCouponReply.md)
- - [ClearIdenfyVerificationResultRequest](docs/ClearIdenfyVerificationResultRequest.md)
  - [ComposeReply](docs/ComposeReply.md)
  - [ConfigFile](docs/ConfigFile.md)
  - [ConfirmPaymentAuthorizationReply](docs/ConfirmPaymentAuthorizationReply.md)
@@ -509,8 +500,6 @@ Class | Method | HTTP request | Description
  - [CreateCredentialReply](docs/CreateCredentialReply.md)
  - [CreateDomain](docs/CreateDomain.md)
  - [CreateDomainReply](docs/CreateDomainReply.md)
- - [CreateEndpointReply](docs/CreateEndpointReply.md)
- - [CreateEndpointRequest](docs/CreateEndpointRequest.md)
  - [CreateInstanceSnapshotReply](docs/CreateInstanceSnapshotReply.md)
  - [CreateInstanceSnapshotRequest](docs/CreateInstanceSnapshotRequest.md)
  - [CreateOrganizationInvitationReply](docs/CreateOrganizationInvitationReply.md)
@@ -556,7 +545,6 @@ Class | Method | HTTP request | Description
  - [DeploymentEnv](docs/DeploymentEnv.md)
  - [DeploymentEvent](docs/DeploymentEvent.md)
  - [DeploymentHealthCheck](docs/DeploymentHealthCheck.md)
- - [DeploymentImageVolume](docs/DeploymentImageVolume.md)
  - [DeploymentInstanceType](docs/DeploymentInstanceType.md)
  - [DeploymentListItem](docs/DeploymentListItem.md)
  - [DeploymentMesh](docs/DeploymentMesh.md)
@@ -602,9 +590,6 @@ Class | Method | HTTP request | Description
  - [DomainsSummary](docs/DomainsSummary.md)
  - [EgressPolicy](docs/EgressPolicy.md)
  - [EgressPolicyMode](docs/EgressPolicyMode.md)
- - [Endpoint](docs/Endpoint.md)
- - [EndpointEnv](docs/EndpointEnv.md)
- - [EndpointStatus](docs/EndpointStatus.md)
  - [Env](docs/Env.md)
  - [Error](docs/Error.md)
  - [ErrorField](docs/ErrorField.md)
@@ -625,15 +610,12 @@ Class | Method | HTTP request | Description
  - [GetDeploymentScalingReply](docs/GetDeploymentScalingReply.md)
  - [GetDeploymentScalingReplyItem](docs/GetDeploymentScalingReplyItem.md)
  - [GetDomainReply](docs/GetDomainReply.md)
- - [GetEndpointReply](docs/GetEndpointReply.md)
  - [GetGithubInstallationReply](docs/GetGithubInstallationReply.md)
- - [GetIdenfyTokenReply](docs/GetIdenfyTokenReply.md)
  - [GetInstanceReply](docs/GetInstanceReply.md)
  - [GetInstanceSnapshotReply](docs/GetInstanceSnapshotReply.md)
  - [GetIntercomProfileReply](docs/GetIntercomProfileReply.md)
  - [GetMetricsReply](docs/GetMetricsReply.md)
  - [GetMetricsReplyMetric](docs/GetMetricsReplyMetric.md)
- - [GetModelReply](docs/GetModelReply.md)
  - [GetOAuthOptionsReply](docs/GetOAuthOptionsReply.md)
  - [GetOrganizationInvitationReply](docs/GetOrganizationInvitationReply.md)
  - [GetOrganizationQuotasUsageReply](docs/GetOrganizationQuotasUsageReply.md)
@@ -711,12 +693,10 @@ Class | Method | HTTP request | Description
  - [ListDeploymentEventsReply](docs/ListDeploymentEventsReply.md)
  - [ListDeploymentsReply](docs/ListDeploymentsReply.md)
  - [ListDomainsReply](docs/ListDomainsReply.md)
- - [ListEndpointsReply](docs/ListEndpointsReply.md)
  - [ListInstanceEventsReply](docs/ListInstanceEventsReply.md)
  - [ListInstanceSnapshotEventsReply](docs/ListInstanceSnapshotEventsReply.md)
  - [ListInstanceSnapshotsReply](docs/ListInstanceSnapshotsReply.md)
  - [ListInstancesReply](docs/ListInstancesReply.md)
- - [ListModelsReply](docs/ListModelsReply.md)
  - [ListOrganizationInvitationsReply](docs/ListOrganizationInvitationsReply.md)
  - [ListOrganizationMembersReply](docs/ListOrganizationMembersReply.md)
  - [ListPaymentMethodsReply](docs/ListPaymentMethodsReply.md)
@@ -746,9 +726,6 @@ Class | Method | HTTP request | Description
  - [Mesh](docs/Mesh.md)
  - [MeshScope](docs/MeshScope.md)
  - [MetricName](docs/MetricName.md)
- - [ModelCatalogFlavor](docs/ModelCatalogFlavor.md)
- - [ModelCatalogModel](docs/ModelCatalogModel.md)
- - [ModelSource](docs/ModelSource.md)
  - [NeonPostgresDatabase](docs/NeonPostgresDatabase.md)
  - [NeonPostgresDatabaseDeploymentMetadata](docs/NeonPostgresDatabaseDeploymentMetadata.md)
  - [NeonPostgresDatabaseNeonDatabase](docs/NeonPostgresDatabaseNeonDatabase.md)
