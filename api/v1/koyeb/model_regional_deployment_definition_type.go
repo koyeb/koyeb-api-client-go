@@ -25,7 +25,6 @@ const (
 	REGIONALDEPLOYMENTDEFINITIONTYPE_WORKER RegionalDeploymentDefinitionType = "WORKER"
 	REGIONALDEPLOYMENTDEFINITIONTYPE_UNDERSCORE RegionalDeploymentDefinitionType = "_"
 	REGIONALDEPLOYMENTDEFINITIONTYPE_SANDBOX RegionalDeploymentDefinitionType = "SANDBOX"
-	REGIONALDEPLOYMENTDEFINITIONTYPE_INFERENCE RegionalDeploymentDefinitionType = "INFERENCE"
 )
 
 // All allowed values of RegionalDeploymentDefinitionType enum
@@ -35,7 +34,6 @@ var AllowedRegionalDeploymentDefinitionTypeEnumValues = []RegionalDeploymentDefi
 	"WORKER",
 	"_",
 	"SANDBOX",
-	"INFERENCE",
 }
 
 func (v *RegionalDeploymentDefinitionType) UnmarshalJSON(src []byte) error {

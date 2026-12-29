@@ -77,8 +77,6 @@ type APIClient struct {
 
 	DomainsApi DomainsApi
 
-	EndpointsApi EndpointsApi
-
 	InstanceSnapshotsApi InstanceSnapshotsApi
 
 	InstancesApi InstancesApi
@@ -90,8 +88,6 @@ type APIClient struct {
 	LogsApi LogsApi
 
 	MetricsApi MetricsApi
-
-	ModelCatalogApi ModelCatalogApi
 
 	OrganizationApi OrganizationApi
 
@@ -176,14 +172,12 @@ func NewAPIClient(cfg *Configuration) *APIClient {
 	c.DeploymentsApi = (*DeploymentsApiService)(&c.common)
 	c.DockerHelperApi = (*DockerHelperApiService)(&c.common)
 	c.DomainsApi = (*DomainsApiService)(&c.common)
-	c.EndpointsApi = (*EndpointsApiService)(&c.common)
 	c.InstanceSnapshotsApi = (*InstanceSnapshotsApiService)(&c.common)
 	c.InstancesApi = (*InstancesApiService)(&c.common)
 	c.IntercomApi = (*IntercomApiService)(&c.common)
 	c.InviteApi = (*InviteApiService)(&c.common)
 	c.LogsApi = (*LogsApiService)(&c.common)
 	c.MetricsApi = (*MetricsApiService)(&c.common)
-	c.ModelCatalogApi = (*ModelCatalogApiService)(&c.common)
 	c.OrganizationApi = (*OrganizationApiService)(&c.common)
 	c.OrganizationConfirmationsApi = (*OrganizationConfirmationsApiService)(&c.common)
 	c.OrganizationInvitationsApi = (*OrganizationInvitationsApiService)(&c.common)

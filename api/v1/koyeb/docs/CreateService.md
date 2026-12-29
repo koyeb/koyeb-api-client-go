@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **InstanceSnapshotId** | Pointer to **string** |  | [optional] 
 **Name** | Pointer to **string** |  | [optional] 
 **ServiceAccountId** | Pointer to **string** | (Optional) The Albe service account ID to associate with the service. Immutable after creation. | [optional] 
+**ProvisioningOnlyServiceAccount** | Pointer to **bool** | (Optional) When true, the service account token is mounted only in the init container that fetches secrets at startup; the app and build containers don&#39;t get it. Requires service_account_id. Can&#39;t be changed after creation. | [optional] 
 
 ## Methods
 
@@ -179,6 +180,31 @@ SetServiceAccountId sets ServiceAccountId field to given value.
 `func (o *CreateService) HasServiceAccountId() bool`
 
 HasServiceAccountId returns a boolean if a field has been set.
+
+### GetProvisioningOnlyServiceAccount
+
+`func (o *CreateService) GetProvisioningOnlyServiceAccount() bool`
+
+GetProvisioningOnlyServiceAccount returns the ProvisioningOnlyServiceAccount field if non-nil, zero value otherwise.
+
+### GetProvisioningOnlyServiceAccountOk
+
+`func (o *CreateService) GetProvisioningOnlyServiceAccountOk() (*bool, bool)`
+
+GetProvisioningOnlyServiceAccountOk returns a tuple with the ProvisioningOnlyServiceAccount field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetProvisioningOnlyServiceAccount
+
+`func (o *CreateService) SetProvisioningOnlyServiceAccount(v bool)`
+
+SetProvisioningOnlyServiceAccount sets ProvisioningOnlyServiceAccount field to given value.
+
+### HasProvisioningOnlyServiceAccount
+
+`func (o *CreateService) HasProvisioningOnlyServiceAccount() bool`
+
+HasProvisioningOnlyServiceAccount returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

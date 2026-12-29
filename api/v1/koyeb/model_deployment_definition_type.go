@@ -25,7 +25,6 @@ const (
 	DEPLOYMENTDEFINITIONTYPE_WORKER DeploymentDefinitionType = "WORKER"
 	DEPLOYMENTDEFINITIONTYPE_DATABASE DeploymentDefinitionType = "DATABASE"
 	DEPLOYMENTDEFINITIONTYPE_SANDBOX DeploymentDefinitionType = "SANDBOX"
-	DEPLOYMENTDEFINITIONTYPE_INFERENCE DeploymentDefinitionType = "INFERENCE"
 )
 
 // All allowed values of DeploymentDefinitionType enum
@@ -35,7 +34,6 @@ var AllowedDeploymentDefinitionTypeEnumValues = []DeploymentDefinitionType{
 	"WORKER",
 	"DATABASE",
 	"SANDBOX",
-	"INFERENCE",
 }
 
 func (v *DeploymentDefinitionType) UnmarshalJSON(src []byte) error {

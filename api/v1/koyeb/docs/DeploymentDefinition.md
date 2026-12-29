@@ -22,12 +22,10 @@ Name | Type | Description | Notes
 **NetworkPolicy** | Pointer to [**NetworkPolicy**](NetworkPolicy.md) |  | [optional] 
 **KillTimeoutSecs** | Pointer to **int64** |  | [optional] 
 **ContainerRuntime** | Pointer to **string** | Container runtime of the workload: \&quot;runc\&quot;, \&quot;kata\&quot; or \&quot;gvisor\&quot;. Empty means the region default runtime. \&quot;runc\&quot; is the cluster default runtime. | [optional] 
-**ImageVolumes** | Pointer to [**[]DeploymentImageVolume**](DeploymentImageVolume.md) | Read-only OCI image volumes. Set only when the model catalog renders an INFERENCE deployment; the public API refuses them. | [optional] 
 **Docker** | Pointer to [**DockerSource**](DockerSource.md) |  | [optional] 
 **Git** | Pointer to [**GitSource**](GitSource.md) |  | [optional] 
 **Database** | Pointer to [**DatabaseSource**](DatabaseSource.md) |  | [optional] 
 **Archive** | Pointer to [**ArchiveSource**](ArchiveSource.md) |  | [optional] 
-**Model** | Pointer to [**ModelSource**](ModelSource.md) |  | [optional] 
 
 ## Methods
 
@@ -498,31 +496,6 @@ SetContainerRuntime sets ContainerRuntime field to given value.
 
 HasContainerRuntime returns a boolean if a field has been set.
 
-### GetImageVolumes
-
-`func (o *DeploymentDefinition) GetImageVolumes() []DeploymentImageVolume`
-
-GetImageVolumes returns the ImageVolumes field if non-nil, zero value otherwise.
-
-### GetImageVolumesOk
-
-`func (o *DeploymentDefinition) GetImageVolumesOk() (*[]DeploymentImageVolume, bool)`
-
-GetImageVolumesOk returns a tuple with the ImageVolumes field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetImageVolumes
-
-`func (o *DeploymentDefinition) SetImageVolumes(v []DeploymentImageVolume)`
-
-SetImageVolumes sets ImageVolumes field to given value.
-
-### HasImageVolumes
-
-`func (o *DeploymentDefinition) HasImageVolumes() bool`
-
-HasImageVolumes returns a boolean if a field has been set.
-
 ### GetDocker
 
 `func (o *DeploymentDefinition) GetDocker() DockerSource`
@@ -622,31 +595,6 @@ SetArchive sets Archive field to given value.
 `func (o *DeploymentDefinition) HasArchive() bool`
 
 HasArchive returns a boolean if a field has been set.
-
-### GetModel
-
-`func (o *DeploymentDefinition) GetModel() ModelSource`
-
-GetModel returns the Model field if non-nil, zero value otherwise.
-
-### GetModelOk
-
-`func (o *DeploymentDefinition) GetModelOk() (*ModelSource, bool)`
-
-GetModelOk returns a tuple with the Model field if it's non-nil, zero value otherwise
-and a boolean to check if the value has been set.
-
-### SetModel
-
-`func (o *DeploymentDefinition) SetModel(v ModelSource)`
-
-SetModel sets Model field to given value.
-
-### HasModel
-
-`func (o *DeploymentDefinition) HasModel() bool`
-
-HasModel returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
